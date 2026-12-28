@@ -1,329 +1,1170 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EMPOWERAI // Cyber-Physical Hypervisor</title>
-  
-  <meta name="description" content="Discover EmpowerAI's Cyber-Physical Hypervisor. We deliver mathematically verified, autonomous AI routing for defense, healthcare, and critical infrastructure." />
-  
+  <title>CyberinQ LLC - Principal Science &amp; Technology Advisory</title>
+  <meta
+    name="description"
+    content="CyberinQ LLC (empowerai.us) is a Principal Science & Technology Advisory firm. Deterministic boundaries for defense and enterprise AI."
+  />
+  <link rel="canonical" href="https://empowerai.us/" />
+
+  <!-- OpenGraph / Social Metadata -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://empowerai.us/" />
-  <meta property="og:title" content="EMPOWERAI // Cyber-Physical Hypervisor" />
-  <meta property="og:description" content="EmpowerAI builds the Cyber-Physical Hypervisor: a unified Mechanism-as-a-Service (MaaS) runtime for deterministic reasoning across cyber, physical, and AI systems." />
-  <meta property="og:image" content="https://empowerai.us/CyberinQ_Logo.png" />
-
+  <meta property="og:title" content="CyberinQ LLC - Principal Science & Technology Advisory" />
+  <meta
+    property="og:description"
+    content="Deterministic boundaries for defense and enterprise AI. Enforcing strict operational limits on AI agents, and extracting ultra-faint targets from heavy clutter and noise."
+  />
   <meta name="robots" content="index, follow" />
 
+  <!-- Google Fonts: Newsreader (Editorial Serif), Inter (Sans UI), IBM Plex Mono (Micro Labels) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            stonebg: '#F7F6F2',
+            hairline: '#E2E0D8',
+            navy: '#0C1829',
+            'navy-hover': '#162842',
+            slatebody: '#475569',
+            muted: '#64748B',
+            emerald: '#0F5C45',
+            'emerald-soft': '#ECF4F1',
+            brass: '#9B7B43',
+            'brass-soft': '#F5F0E6'
+          },
+          fontFamily: {
+            serif: ['Newsreader', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['IBM Plex Mono', 'ui-monospace', 'SFMono-Regular', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
   <style>
-    :root {
-      --bg: #0f1115; 
-      --panel: #1a1d24; 
-      --border: #2e323a;
-      --text: #e2e8f0; 
-      --muted: #94a3b8; 
-      --accent: #00e5ff; 
-      --accent2: #f5a623; 
-      --magenta: #ff0055;
-      --code-text: #a5d6ff;
-    }
-
     body {
-      margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
+      background-color: #FFFFFF;
+      color: #0C1829;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
-    a { text-decoration: none; color: inherit; }
-
-    .container {
-      max-width: 1400px;
-      margin: auto;
-      padding: 40px 20px;
+    .font-serif-display {
+      font-family: 'Newsreader', Georgia, serif;
     }
 
-    /* --- HEADER --- */
-    header {
+    /* 1px Monograph Technical Vignettes */
+    .vignette-tile {
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .vignette-tile:hover {
+      border-color: #0C1829;
+      background-color: #FFFFFF;
+    }
+    .vignette-tile svg .ink {
+      stroke: #0C1829;
+    }
+    .vignette-tile svg .ink-muted {
+      stroke: #64748B;
+    }
+    .vignette-tile svg .ink-brass {
+      stroke: #9B7B43;
+    }
+    .vignette-tile svg .dot {
+      fill: #0C1829;
+    }
+    .vignette-tile svg .dot-brass {
+      fill: #9B7B43;
+    }
+
+    /* Accessible Modal Display */
+    .modal-overlay {
+      display: none;
+    }
+    .modal-overlay.is-open {
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      border-bottom: 2px solid var(--border);
-      padding-bottom: 40px;
-      gap: 20px;
-    }
-
-    .identity-block {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 30px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
-    }
-    
-    .identity-block img.logo { 
-      height: 150px; 
-      width: auto; 
-      object-fit: contain; 
-    }
-
-    .identity-block img.qr {
-      height: 130px;
-      width: 130px;
-      background: white;
-      padding: 6px;
-      border-radius: 8px;
-      border: 2px solid var(--accent);
-      box-shadow: 0 0 15px rgba(0, 229, 255, 0.2);
-    }
-
-    h1 {
-      font-size: clamp(2.5rem, 5vw, 4rem);
-      color: var(--text);
-      margin: 0;
-      letter-spacing: -0.5px;
-      line-height: 1.1;
-    }
-
-    h2 {
-      font-weight: 300;
-      color: var(--muted);
-      font-size: clamp(1.2rem, 2vw, 1.8rem);
-      margin: 10px 0 0 0;
-    }
-
-    .tagline {
-      margin-top: 15px;
-      font-size: 1.3rem;
-      color: var(--muted);
-    }
-    
-    .highlight { color: var(--accent2); font-weight: 600; }
-
-    .contact-info { 
-      font-family: 'Courier New', Courier, monospace; 
-      font-size: 1.25rem; 
-      color: var(--text); 
-      margin-top: 25px;
-      padding: 15px 30px;
-      border: 1px solid var(--accent);
-      background-color: rgba(0, 229, 255, 0.05);
-      border-radius: 6px;
-      font-weight: bold;
-      letter-spacing: 0.5px;
-    }
-
-    /* --- REST OF CSS --- */
-    .section { margin-top: 60px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
-    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 25px; }
-    .card h3 { color: var(--text); margin-top: 0; margin-bottom: 15px; font-size: 1.25rem; }
-    .card p { color: var(--muted); font-size: 1rem; margin-bottom: 15px; }
-    
-    .code {
-      background: #050505; border-left: 3px solid var(--accent); padding: 15px;
-      font-family: 'Courier New', Courier, monospace; font-size: 0.95rem;
-      color: var(--code-text); overflow-x: auto; border-radius: 0 6px 6px 0;
-    }
-
-    .demo-card {
-      display: block; border: 1px solid var(--border); padding: 25px;
-      border-radius: 8px; background: var(--panel); transition: all 0.2s ease; cursor: pointer;
-    }
-    .demo-card h3 { color: var(--accent); margin-top: 0; margin-bottom: 10px; font-size: 1.3rem; }
-    .demo-card p { color: var(--muted); font-size: 0.95rem; margin: 0; }
-    .demo-card:hover {
-      border-color: var(--accent); box-shadow: 0 4px 20px rgba(0, 229, 255, 0.1); transform: translateY(-3px);
-    }
-    .demo-card:hover h3 { color: var(--text); }
-    
-    .cta {
-      margin-top: 60px;
-      text-align: center;
-      font-size: 1.1rem;
-      padding: 40px;
-      background: var(--panel);
-      border-radius: 8px;
-      border: 1px solid var(--border);
-    }
-    .cta span {
-      color: var(--accent2);
-      font-weight: bold;
     }
   </style>
 </head>
-<body>
+<body class="bg-white text-navy antialiased selection:bg-navy selection:text-white">
 
-<div class="container">
+  <!-- =====================================================================
+       STICKY TOP NAVIGATION
+  ====================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-hairline">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand Mark -->
+      <a href="#top" class="flex items-baseline gap-2.5 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-navy rounded">
+        <span class="font-sans font-semibold tracking-[0.14em] text-[15px] text-navy uppercase">CYBERINQ</span>
+        <span class="font-mono text-[11px] text-muted tracking-tight">empowerai.us</span>
+      </a>
 
-<header>
-  <div class="identity-block">
-    <img src="CyberinQ_Logo.png" alt="CyberinQ Logo" class="logo" />
-    <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://empowerai.us" alt="QR Code" class="qr" />
-  </div>
-  
-  <h1>Cyber-Physical Hypervisor</h1>
-  <h2>A Runtime for Unified Reasoning Across Cyber, Physical, and AI Systems</h2>
-    <div class="tagline">
-      One abstraction &rarr; many domains. <span class="highlight">State + Constraints + Transformations</span>
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-7" aria-label="Primary Navigation">
+        <a href="#architecture" class="text-sm font-medium text-slatebody hover:text-navy transition-colors">Architecture</a>
+        <a href="#logic" class="text-sm font-medium text-slatebody hover:text-navy transition-colors">The Logic</a>
+        <a href="#programs" class="text-sm font-medium text-slatebody hover:text-navy transition-colors">Programs</a>
+        <a href="#leadership" class="text-sm font-medium text-slatebody hover:text-navy transition-colors">Leadership</a>
+        <button
+          type="button"
+          onclick="openBriefingModal(this)"
+          class="px-4 py-2 bg-navy hover:bg-navy-hover text-white text-xs font-medium tracking-wide rounded transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2"
+        >
+          Book a Briefing
+        </button>
+      </nav>
+
+      <!-- Mobile Menu Toggle -->
+      <button
+        type="button"
+        id="mobileMenuBtn"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobileMenuDrawer"
+        onclick="toggleMobileMenu()"
+        class="md:hidden inline-flex items-center justify-center w-10 h-10 border border-hairline rounded text-navy hover:bg-stonebg transition-colors"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6.5h16M4 12h16M4 17.5h16" />
+        </svg>
+      </button>
     </div>
-    <p style="max-width: 800px; margin: 20px auto 0; font-size: 1.15rem; color: var(--text);">
-      Discover EmpowerAI's Cyber-Physical Hypervisor. We deliver mathematically verified, autonomous AI routing for defense, healthcare, and critical infrastructure.
-    </p>
 
-  <div class="contact-info">
-    Contact: Sunil Jain | sunil@empowerai.us | +1.503.705.5096
-  </div>
-</header>
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenuDrawer" class="hidden md:hidden border-t border-hairline bg-white px-5 py-4 space-y-1">
+      <a href="#architecture" onclick="closeMobileMenu()" class="block py-2.5 text-sm font-medium text-navy border-b border-hairline">Architecture</a>
+      <a href="#logic" onclick="closeMobileMenu()" class="block py-2.5 text-sm font-medium text-navy border-b border-hairline">The Logic</a>
+      <a href="#programs" onclick="closeMobileMenu()" class="block py-2.5 text-sm font-medium text-navy border-b border-hairline">Programs</a>
+      <a href="#leadership" onclick="closeMobileMenu()" class="block py-2.5 text-sm font-medium text-navy border-b border-hairline">Leadership</a>
+      <div class="pt-3">
+        <button
+          type="button"
+          onclick="closeMobileMenu(); openBriefingModal(this);"
+          class="w-full py-3 bg-navy hover:bg-navy-hover text-white text-xs font-medium tracking-wide rounded transition-colors"
+        >
+          Book a Briefing
+        </button>
+      </div>
+    </div>
+  </header>
 
-<div class="section">
-  <h2 style="color: var(--text);">1. The Core Abstraction</h2>
-  <div class="card">
-    <p>All systems reduce to a common structure:</p>
-    <div class="code">G(t) = (Entities, Relationships, State(t), Constraints)</div>
-    <p style="margin-top: 15px; margin-bottom: 0;">This Unified State Graph enables a single runtime to model, simulate, and control systems across domains.</p>
-  </div>
-</div>
+  <main id="top">
 
-<div class="section">
-  <h2 style="color: var(--text);">2. System Architecture</h2>
-  <div class="grid">
-    <div class="card"><h3>Representation</h3><p style="margin-bottom: 0;">Encodes all systems as time-evolving graphs.</p></div>
-    <div class="card"><h3>Constraint Engine</h3><p style="margin-bottom: 0;">Unifies physics, policy, and learned priors into one solver.</p></div>
-    <div class="card"><h3>Transformation Algebra</h3><p style="margin-bottom: 0;">Composable operators govern system evolution.</p></div>
-    <div class="card"><h3>Runtime</h3><p style="margin-bottom: 0;">Executes real-time inference, simulation, and control.</p></div>
-  </div>
-</div>
+    <!-- =====================================================================
+         HERO SECTION
+    ====================================================================== -->
+    <section class="bg-white py-20 sm:py-28 lg:py-32 border-b border-hairline">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="max-w-3xl">
+          <p class="font-mono text-[11px] font-medium tracking-[0.14em] uppercase text-brass mb-6">
+            CYBERINQ LLC &middot; PRINCIPAL SCIENCE &amp; TECHNOLOGY ADVISORY
+          </p>
+          <h1
+            class="font-serif-display font-medium text-navy tracking-[-0.02em] leading-[1.06] mb-7"
+            style="font-size: clamp(2.5rem, 5vw, 4.1rem);"
+          >
+            Deterministic boundaries for defense and enterprise AI.
+          </h1>
+          <p class="text-[1.15rem] sm:text-[1.28rem] leading-[1.55] text-navy font-normal max-w-[700px] mb-5">
+            We solve two hard problems at scale: enforcing strict operational limits on AI agents, and extracting ultra-faint targets from heavy clutter and noise.
+          </p>
+          <p class="text-[1rem] leading-[1.65] text-slatebody max-w-[680px] mb-10">
+            Grounded in formal math, physics, and cryptography - not probabilistic guesswork. Built for defense R&amp;D sponsors, enterprise boards, and commercial licensees where failure is not an option.
+          </p>
+          <div class="flex flex-wrap items-center gap-3.5">
+            <button
+              type="button"
+              onclick="openBriefingModal(this)"
+              class="px-6 py-3.5 bg-navy hover:bg-navy-hover text-white text-sm font-medium rounded transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2"
+            >
+              Book a Briefing
+            </button>
+            <a
+              href="#programs"
+              class="px-6 py-3.5 bg-white hover:bg-stonebg text-navy border border-navy text-sm font-medium rounded transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2"
+            >
+              Program Vault
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<div class="section">
-  <h2 style="color: var(--text);">3. Minimal Interface</h2>
-  <div class="card">
-    <div class="code">
-class CPH:
-    def register_entity(self, id, state): pass
-    def add_constraint(self, fn): pass
-    def apply_operator(self, op): pass
-    def step(self, dt): pass
-    def query(self, predicate): pass
+    <!-- =====================================================================
+         SECTION 01 / ARCHITECTURE
+    ====================================================================== -->
+    <section id="architecture" class="bg-white py-20 sm:py-24">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="max-w-3xl mb-14">
+          <p class="font-mono text-[11px] font-medium tracking-[0.14em] uppercase text-brass mb-3">
+            01 / ARCHITECTURE
+          </p>
+          <h2 class="font-serif-display font-medium text-3xl sm:text-4xl text-navy leading-[1.15] tracking-[-0.015em] mb-5">
+            Custom Cyber-Physical Hypervisors. Breadth Across Domains.
+          </h2>
+          <p class="text-[0.98rem] sm:text-base leading-[1.7] text-slatebody">
+            A hostile packet buried in network traffic. An anomalous pixel in a gigapixel field. Neural activity deep inside the brain. A radio-silent hull moving through a Sea State 5 storm. A rogue satellite briefly jamming GPS. Different domains, same root problem: we reduce each to first principles and solve it with a purpose-built architecture grounded in physics of absence and hard constraints, spanning physical wavefields, cryptographic trust, and machine-scale operations.
+          </p>
+        </div>
+
+        <!-- 3-Tier Stacked Architectural Bands -->
+        <div class="space-y-5">
+
+          <!-- TIER 01: Physical & Signal Layer -->
+          <div class="bg-white border border-hairline rounded overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+            <div class="lg:col-span-4 bg-stonebg border-b lg:border-b-0 lg:border-r border-hairline p-6 sm:p-7 flex flex-col justify-center">
+              <div class="flex items-center gap-2.5 mb-2.5">
+                <span class="font-mono text-[10px] font-medium tracking-[0.14em] uppercase text-brass">TIER 01</span>
+                <span class="w-5 h-px bg-brass/60" aria-hidden="true"></span>
+              </div>
+              <h3 class="font-serif-display font-medium text-xl sm:text-[1.35rem] text-navy mb-1.5">
+                Physical &amp; Signal Layer
+              </h3>
+              <p class="text-sm text-slatebody leading-relaxed">
+                Wavefields, kinematics, and sub-noise sensing
+              </p>
+            </div>
+            <div class="lg:col-span-8 p-5 sm:p-6 grid grid-cols-2 sm:grid-cols-4 gap-3.5 items-stretch">
+              <!-- 1. HGV Wake / Mach -->
+              <div class="vignette-tile bg-stonebg/50 border border-hairline rounded p-3.5 flex flex-col items-center justify-between text-center">
+                <svg viewBox="0 0 72 48" class="w-[72px] h-12 mb-2.5" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <!-- Mach shock cone contours -->
+                  <path d="M58 24 L10 6" class="ink-muted" stroke-width="1" />
+                  <path d="M58 24 L10 42" class="ink-muted" stroke-width="1" />
+                  <path d="M50 24 L18 13" class="ink-muted" stroke-width="1" stroke-dasharray="2 2.5" />
+                  <path d="M50 24 L18 35" class="ink-muted" stroke-width="1" stroke-dasharray="2 2.5" />
+                  <!-- Wake disturbance -->
+                  <path d="M10 24 C17 20, 23 28, 30 24 C35 21, 39 26, 44 24" class="ink-brass" stroke-width="1" />
+                  <!-- Slender delta dart -->
+                  <polygon points="58,24 44,20 47,24 44,28" class="ink" stroke-width="1" />
+                </svg>
+                <span class="font-mono text-[10px] tracking-[0.06em] uppercase text-navy leading-tight">HGV Wake / Mach</span>
+              </div>
+
+              <!-- 2. Laser Speckle -->
+              <div class="vignette-tile bg-stonebg/50 border border-hairline rounded p-3.5 flex flex-col items-center justify-between text-center">
+                <svg viewBox="0 0 72 48" class="w-[72px] h-12 mb-2.5" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <!-- Circular aperture rings -->
+                  <circle cx="36" cy="24" r="18" class="ink" stroke-width="1" />
+                  <circle cx="36" cy="24" r="12" class="ink-muted" stroke-width="1" stroke-dasharray="2 2.5" />
+                  <circle cx="36" cy="24" r="6" class="ink-muted" stroke-width="1" />
+                  <!-- Sparse interference dots -->
+                  <circle cx="31" cy="18" r="1" class="dot" />
+                  <circle cx="42" cy="16" r="1.2" class="dot-brass" />
+                  <circle cx="46" cy="25" r="0.9" class="dot" />
+                  <circle cx="39" cy="33" r="1.1" class="dot" />
+                  <circle cx="28" cy="29" r="1.1" class="dot-brass" />
+                  <circle cx="36" cy="23" r="1" class="dot" />
+                </svg>
+                <span class="font-mono text-[10px] tracking-[0.06em] uppercase text-navy leading-tight">Laser Speckle</span>
+              </div>
+
+              <!-- 3. Maxwell Field -->
+              <div class="vignette-tile bg-stonebg/50 border border-hairline rounded p-3.5 flex flex-col items-center justify-between text-center">
+                <svg viewBox="0 0 72 48" class="w-[72px] h-12 mb-2.5" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <!-- Propagation axis -->
+                  <line x1="6" y1="24" x2="66" y2="24" class="ink-muted" stroke-width="1" />
+                  <!-- Vertical E-field sinusoid -->
+                  <path d="M10 24 Q19 6 28 24 T46 24 T64 24" class="ink" stroke-width="1" />
+                  <line x1="19" y1="24" x2="19" y2="15" class="ink" stroke-width="1" />
+                  <line x1="37" y1="24" x2="37" y2="33" class="ink" stroke-width="1" />
+                  <line x1="55" y1="24" x2="55" y2="15" class="ink" stroke-width="1" />
+                  <!-- Orthogonal B-field skewed wave -->
+                  <path d="M10 24 Q22 33 28 24 T46 24 T64 24" class="ink-brass" stroke-width="1" stroke-dasharray="2 2" />
+                </svg>
+                <span class="font-mono text-[10px] tracking-[0.06em] uppercase text-navy leading-tight">Maxwell Field</span>
+              </div>
+
+              <!-- 4. Orbital / Space -->
+              <div class="vignette-tile bg-stonebg/50 border border-hairline rounded p-3.5 flex flex-col items-center justify-between text-center">
+                <svg viewBox="0 0 72 48" class="w-[72px] h-12 mb-2.5" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <!-- Planetary horizon arc -->
+                  <path d="M8 40 Q36 22 64 40" class="ink" stroke-width="1" />
+                  <!-- Tilted elliptical orbit -->
+                  <ellipse cx="36" cy="23" rx="26" ry="9" transform="rotate(-14 36 23)" class="ink-muted" stroke-width="1" stroke-dasharray="2.5 2.5" />
+                  <!-- Satellite node -->
+                  <circle cx="51" cy="12" r="2.2" class="dot-brass" />
+                  <line x1="46" y1="13" x2="56" y2="11" class="ink-brass" stroke-width="1" />
+                </svg>
+                <span class="font-mono text-[10px] tracking-[0.06em] uppercase text-navy leading-tight">Orbital / Space</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- TIER 02: Deterministic & Cryptographic Core -->
+          <div class="bg-white border border-hairline rounded overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+            <div class="lg:col-span-4 bg-stonebg border-b lg:border-b-0 lg:border-r border-hairline p-6 sm:p-7 flex flex-col justify-center">
+              <div class="flex items-center gap-2.5 mb-2.5">
+                <span class="font-mono text-[10px] font-medium tracking-[0.14em] uppercase text-navy">TIER 02</span>
+                <span class="w-5 h-px bg-navy/50" aria-hidden="true"></span>
+              </div>
+              <h3 class="font-serif-display font-medium text-xl sm:text-[1.35rem] text-navy mb-1.5">
+                Deterministic &amp; Cryptographic Core
+              </h3>
+              <p class="text-sm text-slatebody leading-relaxed">
+                Hard constraints, trust graphs, and safety gates
+              </p>
+            </div>
+            <div class="lg:col-span-8 p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-3 gap-3.5 items-stretch">
+              <!-- 5. Data Mesh / Graph -->
+              <div class="vignette-tile bg-stonebg/50 border border-hairline rounded p-3.5 flex flex-col items-center justify-between text-center">
+                <svg viewBox="0 0 72 48" class="w-[72px] h-12 mb-2.5" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <!-- Sparse triangulated edges -->
+                  <line x1="14" y1="14" x2="36" y2="10" class="ink-muted" stroke-width="1" />
+                  <line x1="36" y1="10" x2="58" y2="16" class="ink-muted" stroke-width="1" />
+                  <line x1="14" y1="14" x2="26" y2="34" class="ink-muted" stroke-width="1" />
+                  <line x1="26" y1="34" x2="50" y2="36" class="ink-muted" stroke-width="1" />
+                  <line x1="58" y1="16" x2="50" y2="36" class="ink-muted" stroke-width="1" />
+                  <line x1="14" y1="14" x2="38" y2="24" class="ink" stroke-width="1" />
+                  <line x1="36" y1="10" x2="38" y2="24" class="ink" stroke-width="1" />
+                  <line x1="58" y1="16" x2="38" y2="24" class="ink" stroke-width="1" />
+                  <line x1="26" y1="34" x2="38" y2="24" class="ink" stroke-width="1" />
+                  <line x1="50" y1="36" x2="38" y2="24" class="ink" stroke-width="1" />
+                  <!-- Nodes -->
+                  <circle cx="14" cy="14" r="2" class="dot" />
+                  <circle cx="36" cy="10" r="2" class="dot" />
+                  <circle cx="58" cy="16" r="2" class="dot" />
+                  <circle cx="26" cy="34" r="2" class="dot" />
+                  <circle cx="50" cy="36" r="2" class="dot" />
+                  <circle cx="38" cy="24" r="2.6" class="dot-brass" />
+                </svg>
+                <span class="font-mono text-[10px] tracking-[0.06em] uppercase text-navy leading-tight">Data Mesh / Graph</span>
+              </div>
+
+              <!-- 6. PQ Lattice -->
+              <div class="vignette-tile bg-stonebg/50 border border-hairline rounded p-3.5 flex flex-col items-center justify-between text-center">
+                <svg viewBox="0 0 72 48" class="w-[72px] h-12 mb-2.5" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <!-- Isometric 3D vector lattice -->
+                  <polygon points="36,8 56,18 56,32 36,42 16,32 16,18" class="ink-muted" stroke-width="1" />
+                  <line x1="16" y1="18" x2="36" y2="28" class="ink-muted" stroke-width="1" />
+                  <line x1="56" y1="18" x2="36" y2="28" class="ink-muted" stroke-width="1" />
+                  <line x1="36" y1="28" x2="36" y2="42" class="ink-muted" stroke-width="1" />
+                  <line x1="26" y1="13" x2="46" y2="23" class="ink-muted" stroke-width="1" stroke-dasharray="2 2" />
+                  <line x1="46" y1="13" x2="26" y2="23" class="ink-muted" stroke-width="1" stroke-dasharray="2 2" />
+                  <!-- Highlighted basis vectors -->
+                  <line x1="36" y1="28" x2="36" y2="10" class="ink-brass" stroke-width="1" />
+                  <line x1="36" y1="28" x2="54" y2="19" class="ink" stroke-width="1" />
+                  <line x1="36" y1="28" x2="18" y2="19" class="ink" stroke-width="1" />
+                  <circle cx="36" cy="28" r="2" class="dot-brass" />
+                </svg>
+                <span class="font-mono text-[10px] tracking-[0.06em] uppercase text-navy leading-tight">PQ Lattice</span>
+              </div>
+
+              <!-- 7. Boundary Gate -->
+              <div class="vignette-tile bg-stonebg/50 border border-hairline rounded p-3.5 flex flex-col items-center justify-between text-center">
+                <svg viewBox="0 0 72 48" class="w-[72px] h-12 mb-2.5" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <!-- Bracketed rectangular envelope -->
+                  <path d="M18 10 H12 V38 H18" class="ink" stroke-width="1" />
+                  <path d="M54 10 H60 V38 H54" class="ink" stroke-width="1" />
+                  <!-- Upper/lower hard limit lines -->
+                  <line x1="15" y1="14" x2="57" y2="14" class="ink-brass" stroke-width="1" stroke-dasharray="3 2" />
+                  <line x1="15" y1="34" x2="57" y2="34" class="ink-brass" stroke-width="1" stroke-dasharray="3 2" />
+                  <!-- Trajectory clamped strictly inside -->
+                  <path d="M8 24 L20 24 C25 14, 31 14, 35 24 C39 34, 45 34, 51 22 L64 22" class="ink" stroke-width="1" />
+                </svg>
+                <span class="font-mono text-[10px] tracking-[0.06em] uppercase text-navy leading-tight">Boundary Gate</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- TIER 03: Operational & Industrial Reach -->
+          <div class="bg-white border border-hairline rounded overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+            <div class="lg:col-span-4 bg-stonebg border-b lg:border-b-0 lg:border-r border-hairline p-6 sm:p-7 flex flex-col justify-center">
+              <div class="flex items-center gap-2.5 mb-2.5">
+                <span class="font-mono text-[10px] font-medium tracking-[0.14em] uppercase text-emerald">TIER 03</span>
+                <span class="w-5 h-px bg-emerald/60" aria-hidden="true"></span>
+              </div>
+              <h3 class="font-serif-display font-medium text-xl sm:text-[1.35rem] text-navy mb-1.5">
+                Operational &amp; Industrial Reach
+              </h3>
+              <p class="text-sm text-slatebody leading-relaxed">
+                Machine-scale governance and real-world deployment
+              </p>
+            </div>
+            <div class="lg:col-span-8 p-5 sm:p-6 grid grid-cols-2 sm:grid-cols-4 gap-3.5 items-stretch">
+              <!-- 8. AI Agent Fleet -->
+              <div class="vignette-tile bg-stonebg/50 border border-hairline rounded p-3.5 flex flex-col items-center justify-between text-center">
+                <svg viewBox="0 0 72 48" class="w-[72px] h-12 mb-2.5" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <!-- Dashed containment boundary -->
+                  <rect x="14" y="8" width="44" height="32" rx="4" class="ink-brass" stroke-width="1" stroke-dasharray="3 2.5" />
+                  <!-- Enclosed autonomous node grid -->
+                  <circle cx="26" cy="18" r="1.8" class="dot" />
+                  <circle cx="36" cy="18" r="1.8" class="dot" />
+                  <circle cx="46" cy="18" r="1.8" class="dot" />
+                  <circle cx="26" cy="30" r="1.8" class="dot" />
+                  <circle cx="36" cy="30" r="1.8" class="dot-brass" />
+                  <circle cx="46" cy="30" r="1.8" class="dot" />
+                  <line x1="26" y1="18" x2="36" y2="18" class="ink-muted" stroke-width="1" />
+                  <line x1="36" y1="18" x2="46" y2="30" class="ink-muted" stroke-width="1" />
+                </svg>
+                <span class="font-mono text-[10px] tracking-[0.06em] uppercase text-navy leading-tight">AI Agent Fleet</span>
+              </div>
+
+              <!-- 9. Protein Kinematics -->
+              <div class="vignette-tile bg-stonebg/50 border border-hairline rounded p-3.5 flex flex-col items-center justify-between text-center">
+                <svg viewBox="0 0 72 48" class="w-[72px] h-12 mb-2.5" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <!-- Folded ribbon / helix contour -->
+                  <path d="M12 31 C16 12, 24 12, 28 24 C32 36, 40 36, 44 24 C48 12, 56 12, 60 28" class="ink" stroke-width="1" />
+                  <path d="M12 20 C16 36, 24 36, 28 24 C32 12, 40 12, 44 24 C48 36, 56 36, 60 19" class="ink-muted" stroke-width="1" stroke-dasharray="2 2" />
+                  <circle cx="28" cy="24" r="1.6" class="dot-brass" />
+                  <circle cx="44" cy="24" r="1.6" class="dot" />
+                </svg>
+                <span class="font-mono text-[10px] tracking-[0.06em] uppercase text-navy leading-tight">Protein Kinematics</span>
+              </div>
+
+              <!-- 10. Factory Floor -->
+              <div class="vignette-tile bg-stonebg/50 border border-hairline rounded p-3.5 flex flex-col items-center justify-between text-center">
+                <svg viewBox="0 0 72 48" class="w-[72px] h-12 mb-2.5" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <!-- Conveyor line -->
+                  <line x1="8" y1="36" x2="64" y2="36" class="ink" stroke-width="1" />
+                  <rect x="40" y="28" width="14" height="8" class="ink-muted" stroke-width="1" />
+                  <!-- Articulated arm -->
+                  <rect x="16" y="31" width="10" height="5" class="ink" stroke-width="1" />
+                  <line x1="21" y1="31" x2="29" y2="16" class="ink" stroke-width="1" />
+                  <line x1="29" y1="16" x2="45" y2="21" class="ink" stroke-width="1" />
+                  <line x1="45" y1="21" x2="47" y2="26" class="ink-brass" stroke-width="1" />
+                  <circle cx="29" cy="16" r="1.6" class="dot" />
+                  <circle cx="45" cy="21" r="1.4" class="dot-brass" />
+                </svg>
+                <span class="font-mono text-[10px] tracking-[0.06em] uppercase text-navy leading-tight">Factory Floor</span>
+              </div>
+
+              <!-- 11. Rare-Earth Supply -->
+              <div class="vignette-tile bg-stonebg/50 border border-hairline rounded p-3.5 flex flex-col items-center justify-between text-center">
+                <svg viewBox="0 0 72 48" class="w-[72px] h-12 mb-2.5" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <!-- Directed supply flow paths -->
+                  <line x1="12" y1="16" x2="27" y2="24" class="ink-muted" stroke-width="1" />
+                  <line x1="12" y1="32" x2="27" y2="24" class="ink-muted" stroke-width="1" />
+                  <line x1="45" y1="24" x2="60" y2="14" class="ink" stroke-width="1" />
+                  <line x1="45" y1="24" x2="60" y2="24" class="ink" stroke-width="1" />
+                  <line x1="45" y1="24" x2="60" y2="34" class="ink" stroke-width="1" />
+                  <!-- Hexagonal crystalline node -->
+                  <polygon points="36,15 45,19.5 45,28.5 36,33 27,28.5 27,19.5" class="ink-brass" stroke-width="1" />
+                  <circle cx="36" cy="24" r="1.6" class="dot-brass" />
+                  <circle cx="12" cy="16" r="1.6" class="dot" />
+                  <circle cx="12" cy="32" r="1.6" class="dot" />
+                  <circle cx="60" cy="14" r="1.6" class="dot" />
+                  <circle cx="60" cy="24" r="1.6" class="dot" />
+                  <circle cx="60" cy="34" r="1.6" class="dot" />
+                </svg>
+                <span class="font-mono text-[10px] tracking-[0.06em] uppercase text-navy leading-tight">Rare-Earth Supply</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 02 / THE LOGIC
+    ====================================================================== -->
+    <section id="logic" class="bg-stonebg py-20 sm:py-24 border-y border-hairline">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="mb-12">
+          <p class="font-mono text-[11px] font-medium tracking-[0.14em] uppercase text-brass mb-3">
+            02 / THE LOGIC
+          </p>
+          <h2 class="font-serif-display font-medium text-3xl sm:text-4xl text-navy leading-[1.15] tracking-[-0.015em]">
+            Why deterministic engineering matters now.
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          <div class="bg-white border border-hairline rounded p-7">
+            <p class="font-mono text-[11px] font-medium tracking-[0.12em] uppercase text-brass mb-3">
+              01 &middot; The Gap
+            </p>
+            <p class="text-[0.98rem] leading-[1.65] text-navy">
+              Autonomous AI agents and probabilistic models deploy faster than humans can audit, govern, or stop them.
+            </p>
+          </div>
+          <div class="bg-white border border-hairline rounded p-7">
+            <p class="font-mono text-[11px] font-medium tracking-[0.12em] uppercase text-brass mb-3">
+              02 &middot; The Requirement
+            </p>
+            <p class="text-[0.98rem] leading-[1.65] text-navy">
+              Defense missions, critical infrastructure, and global enterprises cannot run on statistical guesses.
+            </p>
+          </div>
+          <div class="bg-white border border-navy/30 rounded p-7">
+            <p class="font-mono text-[11px] font-medium tracking-[0.12em] uppercase text-navy mb-3">
+              03 &middot; The Approach
+            </p>
+            <p class="text-[0.98rem] leading-[1.65] text-navy">
+              We bound software and physical systems with formal math, cryptography, and four decades of real-world engineering - from silicon roots-of-trust to cloud and sensor arrays.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 03 / PROGRAMS & PLATFORMS
+    ====================================================================== -->
+    <section id="programs" class="bg-white py-20 sm:py-24">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="mb-7">
+          <p class="font-mono text-[11px] font-medium tracking-[0.14em] uppercase text-brass mb-3">
+            03 / PROGRAMS &amp; PLATFORMS
+          </p>
+          <h2 class="font-serif-display font-medium text-3xl sm:text-4xl text-navy leading-[1.15] tracking-[-0.015em]">
+            Applied proof across defense and industry.
+          </h2>
+        </div>
+
+        <!-- Subtle Access Notice Bar -->
+        <div class="flex items-center gap-3 bg-stonebg border border-hairline rounded px-4 py-3.5 mb-12 text-sm text-navy">
+          <svg class="w-4 h-4 text-muted shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="5" y="11" width="14" height="9" rx="1.5" />
+            <path d="M8.5 11V7.5a3.5 3.5 0 0 1 7 0V11" />
+          </svg>
+          <span>All private program portals are access-protected. Request credentials during your briefing.</span>
+        </div>
+
+        <!-- Subsection: R&D Programs -->
+        <div class="flex flex-wrap items-center gap-3 mb-6">
+          <h3 class="font-serif-display font-medium text-2xl text-navy">R&amp;D Programs &middot; Protected Access</h3>
+        </div>
+
+        <!-- 6 Primary R&D Program Cards -->
+        <div id="primaryProgramsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+        <!-- Cross-Domain Proof Archive Toggle -->
+        <div class="mt-7">
+          <button
+            type="button"
+            id="archiveToggleBtn"
+            aria-expanded="false"
+            aria-controls="archiveProgramsGrid"
+            onclick="toggleArchive()"
+            class="inline-flex items-center gap-2 px-4 py-2.5 bg-white hover:bg-stonebg border border-hairline hover:border-navy rounded text-xs font-medium tracking-wide text-navy transition-colors"
+          >
+            <span id="archiveToggleLabel">View 5 Additional Cross-Domain Proofs</span>
+            <svg id="archiveChevron" class="w-3.5 h-3.5 text-muted transition-transform" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+
+          <div id="archiveProgramsGrid" class="hidden grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-5"></div>
+        </div>
+
+        <!-- Subsection: Commercial Platforms -->
+        <div class="mt-16 pt-12 border-t border-hairline">
+          <div class="flex flex-wrap items-center gap-3 mb-6">
+            <h3 class="font-serif-display font-medium text-2xl text-navy">Commercial Platforms</h3>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Agiparel (Protected Client Access) -->
+            <button
+              type="button"
+              onclick="openPortalModal('Agiparel', 'agiparel.empowerai.us', 'https://agiparel.empowerai.us', 'Agentic garment factory automation and machine-vision QA. Lower waste, proof-based operations.', this)"
+              class="text-left group bg-stonebg hover:bg-white border border-hairline hover:border-navy rounded p-7 transition-all flex flex-col justify-between focus:outline-none focus-visible:ring-2 focus-visible:ring-navy"
+            >
+              <div>
+                <p class="font-mono text-[11px] text-muted mb-2.5">agiparel.empowerai.us</p>
+                <h4 class="font-serif-display font-medium text-2xl text-navy mb-2">Agiparel</h4>
+                <p class="text-sm text-slatebody leading-relaxed mb-7">
+                  Agentic garment factory automation and machine-vision QA. Lower waste, proof-based operations.
+                </p>
+              </div>
+              <div class="pt-4 border-t border-hairline flex items-center gap-2 text-xs font-medium text-navy group-hover:text-brass transition-colors">
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="5" y="11" width="14" height="9" rx="1.5" />
+                  <path d="M8.5 11V7.5a3.5 3.5 0 0 1 7 0V11" />
+                </svg>
+                <span>Client Access</span>
+              </div>
+            </button>
+
+            <!-- MedsAI (Public Platform) -->
+            <a
+              href="https://medsai.us"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group bg-stonebg hover:bg-white border border-hairline hover:border-emerald rounded p-7 transition-all flex flex-col justify-between focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald"
+            >
+              <div>
+                <p class="font-mono text-[11px] text-muted mb-2.5">medsai.us</p>
+                <h4 class="font-serif-display font-medium text-2xl text-navy mb-2">MedsAI</h4>
+                <p class="text-sm text-slatebody leading-relaxed mb-7">
+                  A life-changing longitudinal healthcare &amp; adherence improvement system. Forms and evolves digital twins for life.
+                </p>
+              </div>
+              <div class="pt-4 border-t border-hairline text-xs font-medium text-emerald group-hover:underline underline-offset-4">
+                Visit MedsAI.us -&gt;
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 04 / LEADERSHIP
+    ====================================================================== -->
+    <section id="leadership" class="bg-stonebg py-20 sm:py-24 border-y border-hairline">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="mb-12">
+          <p class="font-mono text-[11px] font-medium tracking-[0.14em] uppercase text-brass mb-3">
+            04 / LEADERSHIP
+          </p>
+          <h2 class="font-serif-display font-medium text-3xl sm:text-4xl text-navy leading-[1.15] tracking-[-0.015em]">
+            Meet Our Principal Investigator.
+          </h2>
+        </div>
+
+        <div class="bg-white border border-hairline rounded p-6 sm:p-10 grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10 items-start">
+          <!-- Left Column: Portrait Frame with Monogram Fallback -->
+          <div class="md:col-span-3 lg:col-span-2">
+            <div class="relative w-[120px] h-[120px] bg-navy border border-hairline rounded overflow-hidden flex flex-col items-center justify-center shrink-0">
+              <img
+                id="piHeadshotImg"
+                alt="Sunil Jain, MSEE"
+                referrerpolicy="no-referrer"
+                class="hidden absolute inset-0 w-full h-full object-cover object-top z-10"
+              />
+              <span class="font-serif-display font-medium text-4xl text-white tracking-tight" aria-hidden="true">SJ</span>
+              <span class="w-6 h-px bg-brass mt-2" aria-hidden="true"></span>
+            </div>
+          </div>
+
+          <!-- Right Column: Bio, Stat Grid, Advisory Metadata, Actions -->
+          <div class="md:col-span-9 lg:col-span-10">
+            <h3 class="font-serif-display font-medium text-[1.9rem] leading-tight text-navy mb-1">
+              Sunil Jain, MSEE
+            </h3>
+            <p class="text-[0.98rem] font-medium text-navy mb-5">
+              Co-Founder &amp; Principal Investigator, CyberinQ LLC
+            </p>
+
+            <p class="text-sm sm:text-[0.98rem] font-semibold text-navy leading-relaxed mb-4">
+              Boots-on-the-ground engineer to VP &amp; Chief Architect. <span class="text-brass">Transistor -&gt; Chip -&gt; System -&gt; Business.</span>
+            </p>
+
+            <p class="text-sm sm:text-[0.98rem] leading-[1.7] text-slatebody max-w-3xl mb-8">
+              Spanning four decades of real technology shifts, from 8085 and 68000 microprocessors to frontier AI and quantum-ready systems. Former VP &amp; Chief Architect at Cisco ($4B security portfolio) and SAP (22,000+ cloud tenants), Chief Technologist at Booz Allen Hamilton, and Senior Director at Intel.
+            </p>
+
+            <!-- 4-Column Minimalist Stat Grid -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 border border-hairline bg-stonebg/50 rounded overflow-hidden mb-8">
+              <div class="p-4 sm:p-5 border-b lg:border-b-0 border-r border-hairline">
+                <div class="font-serif-display font-medium text-2xl text-navy mb-1">40+ Years</div>
+                <div class="text-xs text-muted leading-snug">Hands-on engineering (27+ yrs executive leadership)</div>
+              </div>
+              <div class="p-4 sm:p-5 border-b lg:border-b-0 lg:border-r border-hairline">
+                <div class="font-serif-display font-medium text-2xl text-navy mb-1">60+ Products</div>
+                <div class="text-xs text-muted leading-snug">Taken from concept to high volume</div>
+              </div>
+              <div class="p-4 sm:p-5 border-r border-hairline">
+                <div class="font-serif-display font-medium text-2xl text-navy mb-1">200+ Products</div>
+                <div class="text-xs text-muted leading-snug">Architected &amp; strategized</div>
+              </div>
+              <div class="p-4 sm:p-5">
+                <div class="font-serif-display font-medium text-2xl text-navy mb-1">15 Patents</div>
+                <div class="text-xs text-muted leading-snug">Issued U.S. patents</div>
+              </div>
+            </div>
+
+            <!-- Two Compact Metadata Rows -->
+            <div class="space-y-3 border-t border-hairline pt-6 mb-8">
+              <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+                <span class="font-mono text-[10px] font-medium tracking-[0.14em] uppercase text-brass w-32 shrink-0">ADVISORY FOCUS</span>
+                <p class="text-sm text-navy leading-relaxed">
+                  Enterprise / DARPA / DoD &middot; Sovereign Cryptography &amp; Agentic AI Governance
+                </p>
+              </div>
+              <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+                <span class="font-mono text-[10px] font-medium tracking-[0.14em] uppercase text-brass w-32 shrink-0">AVAILABLE FOR</span>
+                <p class="text-sm text-navy leading-relaxed">
+                  C-Suite &amp; Ministerial Retainers &middot; Keynotes &middot; Think-Tank Roundtables &middot; Defense Teaming
+                </p>
+              </div>
+            </div>
+
+            <!-- Action Row -->
+            <div class="flex flex-wrap items-center gap-5">
+              <button
+                type="button"
+                onclick="openBriefingModal(this)"
+                class="px-6 py-3 bg-navy hover:bg-navy-hover text-white text-sm font-medium rounded transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2"
+              >
+                Schedule a Briefing via Google Calendar
+              </button>
+              <a
+                id="leadershipEmailLink"
+                href="mailto:sunil@empowerai.us"
+                class="font-mono text-sm text-navy hover:text-brass underline underline-offset-4 transition-colors"
+              >
+                sunil@empowerai.us
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       MINIMALIST FOOTER
+  ====================================================================== -->
+  <footer class="bg-white border-t border-hairline py-8">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 text-xs text-muted">
+      &copy; 2026 CyberinQ LLC. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       MODAL 1: PROTECTED PORTAL ACCESS MODAL
+  ====================================================================== -->
+  <div
+    id="portalModal"
+    class="modal-overlay fixed inset-0 z-50 bg-navy/45 backdrop-blur-[2px] items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="portalModalTitle"
+  >
+    <div class="bg-white border border-hairline rounded w-full max-w-lg shadow-xl overflow-hidden">
+      <div class="px-6 py-5 border-b border-hairline flex items-start justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2 font-mono text-[10px] font-medium tracking-[0.14em] uppercase text-brass mb-1.5">
+            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="5" y="11" width="14" height="9" rx="1.5" />
+              <path d="M8.5 11V7.5a3.5 3.5 0 0 1 7 0V11" />
+            </svg>
+            <span>PROTECTED PORTAL</span>
+          </div>
+          <h3 id="portalModalTitle" class="font-serif-display font-medium text-2xl text-navy">Program</h3>
+        </div>
+        <button
+          type="button"
+          onclick="closeModal('portalModal')"
+          aria-label="Close modal"
+          class="w-8 h-8 inline-flex items-center justify-center border border-hairline rounded text-muted hover:text-navy hover:border-navy transition-colors"
+        >
+          &times;
+        </button>
+      </div>
+      <div class="p-6">
+        <div id="portalModalSlug" class="font-mono text-xs text-emerald bg-emerald-soft border border-emerald/20 rounded px-3 py-2 mb-4 break-all"></div>
+        <p id="portalModalDesc" class="text-sm text-navy font-medium leading-relaxed mb-3"></p>
+        <p class="text-xs text-slatebody bg-stonebg border border-hairline rounded p-3.5 leading-relaxed mb-6">
+          This portal is access-protected. Authorized clients and sponsors may continue to the login gateway, or schedule a briefing to request credentials.
+        </p>
+        <div class="flex flex-wrap items-center gap-3">
+          <a
+            id="portalProceedLink"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-5 py-2.5 bg-navy hover:bg-navy-hover text-white text-xs font-medium rounded transition-colors"
+          >
+            Continue to Portal Login -&gt;
+          </a>
+          <button
+            type="button"
+            onclick="transitionToBriefing()"
+            class="px-5 py-2.5 bg-white hover:bg-stonebg text-navy border border-navy text-xs font-medium rounded transition-colors"
+          >
+            Request Access Briefing
+          </button>
+        </div>
+      </div>
     </div>
   </div>
-</div>
 
-<div class="section">
-  <h2 style="color: var(--text);">4. Cross-Domain Demonstrations</h2>
-  <p style="color: var(--muted); margin-bottom:25px; font-size: 1.1rem;">
-    Each system below is not a standalone product—it is an instantiation of the same underlying hypervisor. Select a module to initiate uplink.
-  </p>
-  
-  <div class="grid">
-    <a href="https://cvitals.empowerai.us" class="demo-card" style="border-color: var(--accent);">
-      <h3 style="color: var(--accent);">cVITALS (Zero-Contact NICU & Non-Invasive Biophysical Measurements)</h3>
-      <p>Multi-modal physiological synthetic apertures with a new kind of sensor fusion.</p>
-    </a>
-    <a href="https://windswap.empowerai.us" class="demo-card" style="border-color: var(--accent);">
-      <h3 style="color: var(--accent);">WIND-SWaP (Non-invasive Brain-Computer Interface)</h3>
-      <p>Wavefield Inversion & Neuromorphic Deterministic Low-SWaP. Resolves single-unit cortical neural action potentials through intact skull and scalp tissue.</p>
-    </a>
-    <a href="https://proteus.empowerai.us" class="demo-card">
-      <h3>PROTEUS (Molecular Kinematics)</h3>
-      <p>Deterministic transition pathway mapping and conformational control for macromolecular structures.</p>
-    </a>
-    <a href="https://agiparel.empowerai.us" class="demo-card">
-      <h3>Agiparel (Agents-Based Garments Factory Automation)</h3>
-      <p>Cost Efficiency. Optimizations. Proof-Based Operations.</p>
-    </a>
-    <a href="https://vital.empowerai.us" class="demo-card">
-      <h3>VITAL (Biology & Physics)</h3>
-      <p>Cardiovascular Digital Twin utilizing Multi-Modal Bayesian Fusion and Edge-to-Cloud MPC.</p>
-    </a>
-    <a href="https://mathbac.empowerai.us" class="demo-card">
-      <h3>MATHBAC (Ghost Track)</h3>
-      <p>State-consistent coordination framework for distributed consensus and fault isolation.</p>
-    </a>
-    <a href="https://orthogon.empowerai.us" class="demo-card">
-      <h3>ORTHOGON (Cyber)</h3>
-      <p>Trust graphs + cryptographic constraints enforced via the same runtime.</p>
-    </a>
-    <a href="https://amdae.empowerai.us" class="demo-card">
-      <h3>SMORE (Space)</h3>
-      <p>Orbital systems modeled as constrained state evolution.</p>
-    </a>
-    <a href="https://nascent.empowerai.us" class="demo-card">
-      <h3>NASCENT (Geoeconomics)</h3>
-      <p>Supply chains expressed as flow constraints on dynamic graphs.</p>
-    </a>
-    <a href="https://manifold.empowerai.us" class="demo-card">
-      <h3>MANIFOLD (Multi-Domain Observability)</h3>
-      <p>Strategic target extraction via Space/Air/Sea tensors, stochastic jump-diffusion handling, and dynamic covariance.</p>
-    </a>
-    <a href="https://smash.empowerai.us" class="demo-card">
-      <h3>SMASH (Chemistry)</h3>
-      <p>Material transformations modeled via thermodynamic constraints.</p>
-    </a>
-    <a href="https://www.medsai.us" class="demo-card">
-      <h3>MedsAI (Biology)</h3>
-      <p>Human physiology represented as evolving constrained systems.</p>
-    </a>
-  </div>
-</div>
-
-<div class="section">
-  <h2 style="color: var(--text);">5. Why This Matters</h2>
-  <div class="card">
-    <p>Traditional systems optimize within specific, isolated domains. This platform breaks those silos, enabling:</p>
-    <ul style="color: var(--muted); line-height: 2; margin-bottom: 20px;">
-      <li><span style="color: var(--accent);">✔</span> Unified representation across domains</li>
-      <li><span style="color: var(--accent);">✔</span> Unified constraint-solving runtime</li>
-      <li><span style="color: var(--accent);">✔</span> Unified composable execution model</li>
-    </ul>
-    <p class="highlight" style="margin-bottom: 0;">The demos are not separate products—they are proofs of a single underlying system.</p>
-  </div>
-</div>
-
-<div class="section">
-  <h2 style="color: var(--text);">6. Insight Glimpses <span style="font-size: 1.2rem; color: var(--muted); font-weight: normal;">(Mechanisms, not Buzzwords)</span></h2>
-  <div class="grid">
-    <div class="card">
-      <h3>Mechanism-as-a-Service</h3>
-      <div class="code" style="margin-bottom: 15px;">minimize:   L(X) = L_phys + L_pol + L_lrn<br>subject to: C(X) = 0</div>
-      <p style="margin-bottom: 0;">Physics, policy, and learned priors co-solve—no separate pipelines.</p>
-    </div>
-    <div class="card">
-      <h3>Continuous State Evolution</h3>
-      <div class="code" style="margin-bottom: 15px;">X(t+1) = T_lrn &compfn; T_pol &compfn; T_phys (X(t))</div>
-      <p style="margin-bottom: 0;">Single runtime supports simulation and control.</p>
-    </div>
-    <div class="card">
-      <h3>Deterministic Safety Gating</h3>
-      <div class="code" style="margin-bottom: 15px;">prove:  Reachable(S, &delta;) &rArr; Safe<br>else:   revert()</div>
-      <p style="margin-bottom: 0;">Mathematically verified boundary checks before physical actuation.</p>
-    </div>
-    <div class="card">
-      <h3>POMDP on Graphs</h3>
-      <div class="code" style="margin-bottom: 15px;">b_t = &eta; &middot; O(o|s) &middot; &Sigma; T(s|s',a) &middot; b_{t-1}</div>
-      <p style="margin-bottom: 0;">Belief updates operate on graph-structured state.</p>
-    </div>
-    <div class="card">
-      <h3>Multi-Domain Alignment</h3>
-      <div class="code" style="margin-bottom: 15px;">X &approx; &Sigma; a_r &otimes; b_r &otimes; c_r</div>
-      <p style="margin-bottom: 0;">Low-rank structural alignment of complex signals across disparate domains.</p>
-    </div>
-    <div class="card">
-      <h3>Constraint Composition</h3>
-      <div class="code" style="margin-bottom: 15px;">C = C_physics &cup; C_policy &cup; C_resource</div>
-      <p style="margin-bottom: 0;">One solver, many rule sets.</p>
+  <!-- =====================================================================
+       MODAL 2: BRIEFING MODAL (GOOGLE CALENDAR SCHEDULER)
+  ====================================================================== -->
+  <div
+    id="briefingModal"
+    class="modal-overlay fixed inset-0 z-50 bg-navy/45 backdrop-blur-[2px] items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="briefingModalTitle"
+  >
+    <div class="bg-white border border-hairline rounded w-full max-w-xl max-h-[90vh] overflow-y-auto shadow-xl">
+      <div class="px-6 py-5 border-b border-hairline flex items-start justify-between gap-4">
+        <div>
+          <p class="font-mono text-[10px] font-medium tracking-[0.14em] uppercase text-brass mb-1.5">
+            EXECUTIVE SCHEDULING
+          </p>
+          <h3 id="briefingModalTitle" class="font-serif-display font-medium text-2xl text-navy">
+            Schedule a Briefing
+          </h3>
+        </div>
+        <button
+          type="button"
+          onclick="closeModal('briefingModal')"
+          aria-label="Close modal"
+          class="w-8 h-8 inline-flex items-center justify-center border border-hairline rounded text-muted hover:text-navy hover:border-navy transition-colors"
+        >
+          &times;
+        </button>
+      </div>
+      <div id="briefingModalBody" class="p-6"></div>
     </div>
   </div>
-</div>
 
-<div class="cta">
-  <p style="margin: 0 0 10px 0;"><span>Seeking deployment partners:</span> Defense, Healthcare, and Critical Infrastructure</p>
-  <p style="margin: 0; color: var(--muted);">Contact: Sunil Jain | <a href="mailto:sunil@empowerai.us" style="color: var(--accent);">sunil@empowerai.us</a> | +1.503.705.5096</p>
-</div>
+  <!-- =====================================================================
+       CONFIGURATION & VANILLA JAVASCRIPT
+  ====================================================================== -->
+  <script>
+    const SITE_CONFIG = {
+      googleCalendarBookingUrl: '', // Paste https://calendar.app.google/... booking URL here
+      contactEmail: 'sunil@empowerai.us',
+      headshotUrl: 'https://media.licdn.com/dms/image/v2/C5603AQHANXiQGygrcQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1647461700243?e=1799884800&v=beta&t=n8uFBpZP_OMePNBTOXvju4c1-xer9_89oMtVuFK1wOc'
+    };
 
-</div>
+    const BRIEFING_TOPICS = [
+      'Enterprise AI Governance',
+      'Defense R&D / Teaming',
+      'Commercial Licensing',
+      'Keynote / Roundtable'
+    ];
+
+    let selectedBriefingTopic = BRIEFING_TOPICS[0];
+
+    const PRIMARY_PROGRAMS = [
+      {
+        name: 'GHOST-TRACK',
+        slug: 'gt.empowerai.us',
+        url: 'https://gt.empowerai.us',
+        desc: 'Passive detection of stealth targets in ambient noise.'
+      },
+      {
+        name: 'WIND-SWaP',
+        slug: 'windswap.empowerai.us',
+        url: 'https://windswap.empowerai.us',
+        desc: 'Non-invasive brain-computer interface via wavefield inversion.'
+      },
+      {
+        name: 'cVITALS',
+        slug: 'cvitals.empowerai.us',
+        url: 'https://cvitals.empowerai.us',
+        desc: 'Zero-contact NICU and clinical vital sign sensing.'
+      },
+      {
+        name: 'ORTHOGON',
+        slug: 'orthogon.empowerai.us',
+        url: 'https://orthogon.empowerai.us',
+        desc: 'Cryptographic trust graphs and deterministic cyber defense.'
+      },
+      {
+        name: 'MANIFOLD',
+        slug: 'manifold.empowerai.us',
+        url: 'https://manifold.empowerai.us',
+        desc: 'Multi-domain Space, Air, and Sea target tracking.'
+      },
+      {
+        name: 'MATHBAC',
+        slug: 'mathbac.empowerai.us',
+        url: 'https://mathbac.empowerai.us',
+        desc: 'Fault-isolated distributed coordination.'
+      }
+    ];
+
+    const ARCHIVE_PROGRAMS = [
+      {
+        name: 'VITAL',
+        slug: 'vital.empowerai.us',
+        url: 'https://vital.empowerai.us',
+        desc: 'Cardiovascular digital twin via multi-modal Bayesian fusion and MPC.'
+      },
+      {
+        name: 'PROTEUS',
+        slug: 'proteus.empowerai.us',
+        url: 'https://proteus.empowerai.us',
+        desc: 'Deterministic conformational control for macromolecular kinematics.'
+      },
+      {
+        name: 'SMORE',
+        slug: 'amdae.empowerai.us',
+        url: 'https://amdae.empowerai.us',
+        desc: 'Orbital systems modeled as constrained state evolution.'
+      },
+      {
+        name: 'NASCENT',
+        slug: 'nascent.empowerai.us',
+        url: 'https://nascent.empowerai.us',
+        desc: 'Critical supply chains expressed as dynamic graph flow constraints.'
+      },
+      {
+        name: 'SMASH',
+        slug: 'smash.empowerai.us',
+        url: 'https://smash.empowerai.us',
+        desc: 'Material transformations modeled via thermodynamic constraints.'
+      }
+    ];
+
+    let lastFocusedElement = null;
+    let archiveExpanded = false;
+
+    const LOCK_ICON_SVG = `
+      <svg class="w-3.5 h-3.5 text-muted group-hover:text-navy shrink-0 transition-colors" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="5" y="11" width="14" height="9" rx="1.5" />
+        <path d="M8.5 11V7.5a3.5 3.5 0 0 1 7 0V11" />
+      </svg>
+    `;
+
+    function buildProgramCardHTML(item) {
+      const safeDesc = item.desc.replace(/'/g, "\\'");
+      return `
+        <button
+          type="button"
+          onclick="openPortalModal('${item.name}', '${item.slug}', '${item.url}', '${safeDesc}', this)"
+          class="text-left group bg-white hover:bg-stonebg border border-hairline hover:border-navy rounded p-6 transition-all flex flex-col justify-between focus:outline-none focus-visible:ring-2 focus-visible:ring-navy"
+        >
+          <div>
+            <h4 class="font-serif-display font-medium text-xl text-navy mb-1">${item.name}</h4>
+            <p class="font-mono text-[11px] text-muted mb-3">${item.slug}</p>
+            <p class="text-sm text-slatebody leading-relaxed mb-6">${item.desc}</p>
+          </div>
+          <div class="pt-3.5 border-t border-hairline flex items-center gap-2 text-xs font-medium text-muted group-hover:text-navy transition-colors">
+            ${LOCK_ICON_SVG}
+            <span>Protected</span>
+          </div>
+        </button>
+      `;
+    }
+
+    function renderProgramGrids() {
+      document.getElementById('primaryProgramsGrid').innerHTML = PRIMARY_PROGRAMS.map(buildProgramCardHTML).join('');
+      document.getElementById('archiveProgramsGrid').innerHTML = ARCHIVE_PROGRAMS.map(buildProgramCardHTML).join('');
+    }
+
+    function toggleArchive() {
+      archiveExpanded = !archiveExpanded;
+      const grid = document.getElementById('archiveProgramsGrid');
+      const btn = document.getElementById('archiveToggleBtn');
+      const label = document.getElementById('archiveToggleLabel');
+      const chevron = document.getElementById('archiveChevron');
+
+      if (archiveExpanded) {
+        grid.classList.remove('hidden');
+        grid.classList.add('grid');
+        btn.setAttribute('aria-expanded', 'true');
+        label.textContent = 'Hide 5 Additional Cross-Domain Proofs';
+        chevron.style.transform = 'rotate(180deg)';
+      } else {
+        grid.classList.add('hidden');
+        grid.classList.remove('grid');
+        btn.setAttribute('aria-expanded', 'false');
+        label.textContent = 'View 5 Additional Cross-Domain Proofs';
+        chevron.style.transform = 'rotate(0deg)';
+      }
+    }
+    function selectBriefingTopic(topic) {
+      selectedBriefingTopic = topic;
+      document.querySelectorAll('.briefing-topic-btn').forEach((btn) => {
+        const isActive = btn.dataset.topic === topic;
+        btn.className = isActive
+          ? 'briefing-topic-btn px-3.5 py-2 text-xs font-medium rounded border border-navy bg-navy text-white transition-colors text-left'
+          : 'briefing-topic-btn px-3.5 py-2 text-xs font-medium rounded border border-hairline bg-white hover:border-navy text-navy transition-colors text-left';
+      });
+      const mailtoLink = document.getElementById('briefingMailtoLink');
+      if (mailtoLink) {
+        const subject = encodeURIComponent('CyberinQ LLC Briefing Request: ' + topic);
+        const body = encodeURIComponent('Hello Sunil,\n\nI would like to schedule a briefing regarding: ' + topic + '.\n\nPreferred dates/times:\n');
+        mailtoLink.href = 'mailto:' + SITE_CONFIG.contactEmail + '?subject=' + subject + '&body=' + body;
+      }
+    }
+
+    function openBriefingModal(triggerEl) {
+      if (triggerEl) {
+        lastFocusedElement = triggerEl;
+      }
+      const body = document.getElementById('briefingModalBody');
+      const calUrl = (SITE_CONFIG.googleCalendarBookingUrl || '').trim();
+
+      if (calUrl !== '') {
+        body.innerHTML = `
+          <div class="border border-hairline rounded overflow-hidden bg-white mb-4">
+            <iframe
+              src="${calUrl}"
+              class="w-full h-[460px] border-0"
+              title="Briefing Appointment Schedule"
+            ></iframe>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <a
+              href="${calUrl}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-5 py-2.5 bg-navy hover:bg-navy-hover text-white text-xs font-medium rounded transition-colors"
+            >
+              Open Booking Page in New Tab
+            </a>
+            <a href="mailto:${SITE_CONFIG.contactEmail}" class="font-mono text-xs text-muted hover:text-navy transition-colors">
+              ${SITE_CONFIG.contactEmail}
+            </a>
+          </div>
+        `;
+      } else {
+        const topicButtonsHtml = BRIEFING_TOPICS.map((topic) => {
+          const isActive = topic === selectedBriefingTopic;
+          const cls = isActive
+            ? 'briefing-topic-btn px-3.5 py-2 text-xs font-medium rounded border border-navy bg-navy text-white transition-colors text-left'
+            : 'briefing-topic-btn px-3.5 py-2 text-xs font-medium rounded border border-hairline bg-white hover:border-navy text-navy transition-colors text-left';
+          return `<button type="button" data-topic="${topic}" onclick="selectBriefingTopic('${topic}')" class="${cls}">${topic}</button>`;
+        }).join('');
+
+        const initSubject = encodeURIComponent('CyberinQ LLC Briefing Request: ' + selectedBriefingTopic);
+        const initBody = encodeURIComponent('Hello Sunil,\n\nI would like to schedule a briefing regarding: ' + selectedBriefingTopic + '.\n\nPreferred dates/times:\n');
+
+        body.innerHTML = `
+          <p class="text-sm text-slatebody leading-relaxed mb-5">
+            Select a briefing focus below to initiate a direct scheduling request with our Principal Investigator.
+          </p>
+          <div class="mb-5">
+            <p class="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-muted mb-2.5">
+              BRIEFING TOPIC
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${topicButtonsHtml}
+            </div>
+          </div>
+          <div class="bg-stonebg border border-hairline rounded p-4 mb-6">
+            <p class="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-muted mb-1">
+              DIRECT CONTACT
+            </p>
+            <p class="font-mono text-sm text-navy">${SITE_CONFIG.contactEmail}</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 mb-4">
+            <a
+              id="briefingMailtoLink"
+              href="mailto:${SITE_CONFIG.contactEmail}?subject=${initSubject}&body=${initBody}"
+              class="px-5 py-2.5 bg-navy hover:bg-navy-hover text-white text-xs font-medium rounded transition-colors"
+            >
+              Request Briefing via Email
+            </a>
+            <button
+              type="button"
+              id="copyEmailBtn"
+              onclick="copyContactEmail()"
+              class="px-5 py-2.5 bg-white hover:bg-stonebg text-navy border border-navy text-xs font-medium rounded transition-colors"
+            >
+              Copy Email Address
+            </button>
+          </div>
+          <p id="copyFeedback" class="hidden font-mono text-xs text-emerald mb-4">
+            Email address copied to clipboard.
+          </p>
+          <p class="text-[11px] text-muted pt-4 border-t border-hairline leading-relaxed">
+            Setup note: paste your Google Calendar appointment URL into <span class="font-mono">SITE_CONFIG.googleCalendarBookingUrl</span> to embed live scheduling here.
+          </p>
+        `;
+      }
+
+      const modal = document.getElementById('briefingModal');
+      modal.classList.add('is-open');
+      modal.querySelector('button[aria-label="Close modal"]').focus();
+    }
+
+    function copyContactEmail() {
+      const email = SITE_CONFIG.contactEmail;
+      const feedback = document.getElementById('copyFeedback');
+      const btn = document.getElementById('copyEmailBtn');
+
+      try {
+        const tempInput = document.createElement('input');
+        tempInput.value = email;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'absolute';
+        tempInput.style.left = '-9999px';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+
+        if (feedback) feedback.classList.remove('hidden');
+        if (btn) btn.textContent = 'Copied';
+        setTimeout(() => {
+          if (btn) btn.textContent = 'Copy Email Address';
+        }, 2500);
+      } catch (err) {
+        if (feedback) {
+          feedback.textContent = 'Please copy manually: ' + email;
+          feedback.classList.remove('hidden');
+        }
+      }
+    }
+
+    function closeModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (modal) {
+        modal.classList.remove('is-open');
+      }
+      if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+        lastFocusedElement.focus();
+      }
+    }
+
+    // Close modals via Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (document.getElementById('portalModal').classList.contains('is-open')) {
+          closeModal('portalModal');
+        }
+        if (document.getElementById('briefingModal').classList.contains('is-open')) {
+          closeModal('briefingModal');
+        }
+      }
+    });
+
+    // Close modals via backdrop click
+    ['portalModal', 'briefingModal'].forEach((id) => {
+      document.getElementById(id).addEventListener('click', (e) => {
+        if (e.target.id === id) {
+          closeModal(id);
+        }
+      });
+    });
+
+    // Initialize Page Content from SITE_CONFIG
+    document.addEventListener('DOMContentLoaded', () => {
+      // Email link
+      const leadEmail = document.getElementById('leadershipEmailLink');
+      if (leadEmail) {
+        leadEmail.href = 'mailto:' + SITE_CONFIG.contactEmail;
+        leadEmail.textContent = SITE_CONFIG.contactEmail;
+      }
+
+      // LinkedIn headshot with automatic SJ monogram fallback
+      const headshotUrl = (SITE_CONFIG.headshotUrl || '').trim();
+      if (headshotUrl !== '') {
+        const img = document.getElementById('piHeadshotImg');
+        if (img) {
+          img.onload = () => {
+            img.classList.remove('hidden');
+          };
+          img.onerror = () => {
+            img.classList.add('hidden');
+          };
+          img.src = headshotUrl;
+        }
+      }
+
+      renderProgramGrids();
+    });
+  </script>
 </body>
 </html>
