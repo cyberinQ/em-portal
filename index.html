@@ -21,7 +21,7 @@
   />
   <meta name="robots" content="index, follow" />
 
-  <!-- Google Fonts: Newsreader (serif), Inter (sans), IBM Plex Mono (mono) -->
+  <!-- Google Fonts: Newsreader (400, 500, 600), Inter (400, 500, 600), IBM Plex Mono (400, 500) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -31,20 +31,20 @@
 
   <style>
     /* =========================================================================
-       DESIGN TOKENS (STRICT LIGHT MODE)
+       DESIGN TOKENS (STRICT LIGHT MODE ONLY)
     ========================================================================= */
     :root {
       --bg-page: #F7F6F2;
       --bg-surface: #FFFFFF;
       --ink-primary: #0C1829;
       --ink-hover: #162842;
-      --ink-body: #3E4A59;
-      --ink-muted: #647080;
+      --ink-secondary: #475569;
+      --ink-muted: #64748B;
       --border-hairline: #E2E0D8;
       --accent-green: #0F5C45;
       --accent-green-soft: #ECF4F1;
-      --accent-brass: #9B7B43;
-      --accent-brass-soft: #F5F0E6;
+      --accent-gold: #9B7B43;
+      --accent-gold-soft: #F5F0E6;
       --logo-slate: #4F5B62;
       --font-serif: 'Newsreader', Georgia, serif;
       --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
@@ -108,7 +108,7 @@
     }
 
     /* =========================================================================
-       STICKY TOP NAVIGATION
+       TOP STICKY NAVIGATION
     ========================================================================= */
     .site-header {
       position: sticky;
@@ -194,7 +194,7 @@
     .nav-link {
       font-size: 0.875rem;
       font-weight: 500;
-      color: var(--ink-body);
+      color: var(--ink-secondary);
       transition: color 0.18s ease;
     }
 
@@ -288,7 +288,7 @@
     ========================================================================= */
     .section {
       padding: 88px 0;
-      border-bottom: 1px solid var(--border-hairline);
+      border-top: 1px solid var(--border-hairline);
     }
 
     .section--white {
@@ -322,23 +322,22 @@
     .section-lead {
       font-size: 1rem;
       line-height: 1.7;
-      color: var(--ink-body);
+      color: var(--ink-secondary);
       max-width: 780px;
       margin: 0;
     }
 
     /* =========================================================================
-       HERO SECTION (2-COLUMN EXECUTIVE SHOWCASE)
+       HERO SECTION (2-COLUMN EXECUTIVE SHOWCASE, NO BRAG STRIP)
     ========================================================================= */
     .hero {
       padding: 84px 0 96px;
       background-color: var(--bg-page);
-      border-bottom: 1px solid var(--border-hairline);
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.38fr) minmax(260px, 316px);
+      grid-template-columns: minmax(0, 1.55fr) minmax(260px, 324px);
       gap: 56px;
       align-items: center;
     }
@@ -364,7 +363,7 @@
     .hero-support {
       font-size: 0.96rem;
       line-height: 1.65;
-      color: var(--ink-body);
+      color: var(--ink-secondary);
       margin: 0 0 34px;
     }
 
@@ -379,22 +378,24 @@
       background-color: var(--bg-surface);
       border: 1px solid var(--border-hairline);
       border-radius: 10px;
-      padding: 12px;
+      padding: 16px;
       box-shadow: 0 14px 36px rgba(12, 24, 41, 0.08);
       width: 100%;
     }
 
     .brand-plate-media {
       width: 100%;
+      max-width: 288px;
+      margin: 0 auto;
       aspect-ratio: 1 / 1;
-      border-radius: 6px;
+      border-radius: 4px;
       overflow: hidden;
       background-color: var(--logo-slate);
       border: 1px solid var(--border-hairline);
     }
 
     .brand-plate-caption {
-      margin: 12px 0 2px;
+      margin: 14px 0 2px;
       text-align: center;
       font-family: var(--font-mono);
       font-size: 10px;
@@ -475,7 +476,7 @@
     .tier-desc {
       font-size: 0.875rem;
       line-height: 1.55;
-      color: var(--ink-body);
+      color: var(--ink-secondary);
       margin: 0;
     }
 
@@ -513,8 +514,8 @@
     }
 
     .vignette-svg {
-      width: 76px;
-      height: 50px;
+      width: 48px;
+      height: 48px;
       margin-bottom: 10px;
       display: block;
     }
@@ -555,7 +556,7 @@
       font-weight: 500;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--accent-brass);
+      color: var(--accent-gold);
       margin: 0 0 12px;
     }
 
@@ -611,26 +612,41 @@
       outline-offset: 2px;
     }
 
+    .program-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .program-category {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+    }
+
+    .program-lock {
+      color: var(--ink-muted);
+      display: inline-flex;
+      align-items: center;
+    }
+
     .program-name {
       font-family: var(--font-serif);
       font-weight: 500;
-      font-size: 1.3rem;
+      font-size: 1.35rem;
       color: var(--ink-primary);
-      margin: 0 0 4px;
-    }
-
-    .program-domain {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      letter-spacing: 0.04em;
-      color: var(--ink-muted);
-      margin: 0 0 12px;
+      margin: 0 0 10px;
     }
 
     .program-desc {
       font-size: 0.875rem;
       line-height: 1.6;
-      color: var(--ink-body);
+      color: var(--ink-secondary);
       margin: 0 0 22px;
     }
 
@@ -642,13 +658,7 @@
       justify-content: space-between;
       font-family: var(--font-mono);
       font-size: 11px;
-      color: var(--ink-muted);
-    }
-
-    .program-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      color: var(--ink-primary);
     }
 
     .archive-toggle-wrap {
@@ -747,9 +757,9 @@
       gap: 5px;
     }
 
-    .badge-pill--brass {
-      background-color: var(--accent-brass-soft);
-      color: var(--accent-brass);
+    .badge-pill--gold {
+      background-color: var(--accent-gold-soft);
+      color: var(--accent-gold);
       border: 1px solid rgba(155, 123, 67, 0.25);
     }
 
@@ -762,7 +772,7 @@
     .platform-desc {
       font-size: 0.9375rem;
       line-height: 1.65;
-      color: var(--ink-body);
+      color: var(--ink-secondary);
       margin: 0 0 24px;
     }
 
@@ -795,7 +805,7 @@
 
     .leader-top {
       display: grid;
-      grid-template-columns: 112px 1fr;
+      grid-template-columns: 104px 1fr;
       gap: 28px;
       align-items: start;
       margin-bottom: 32px;
@@ -803,8 +813,8 @@
 
     .portrait-frame {
       position: relative;
-      width: 112px;
-      height: 112px;
+      width: 104px;
+      height: 104px;
       border-radius: 8px;
       overflow: hidden;
       border: 1px solid var(--border-hairline);
@@ -833,7 +843,7 @@
 
     .portrait-monogram {
       font-family: var(--font-serif);
-      font-size: 2.2rem;
+      font-size: 2.1rem;
       font-weight: 500;
       color: var(--bg-page);
       letter-spacing: -0.02em;
@@ -843,7 +853,7 @@
     .portrait-rule {
       width: 22px;
       height: 1px;
-      background-color: var(--accent-brass);
+      background-color: var(--accent-gold);
       margin-top: 7px;
     }
 
@@ -853,12 +863,15 @@
       font-size: 1.85rem;
       line-height: 1.15;
       color: var(--ink-primary);
-      margin: 0 0 6px;
+      margin: 0 0 8px;
     }
 
     .leader-title {
-      font-size: 0.95rem;
+      font-family: var(--font-mono);
+      font-size: 11px;
       font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
       color: var(--accent-green);
       margin: 0 0 16px;
     }
@@ -866,7 +879,7 @@
     .leader-bio {
       font-size: 0.96rem;
       line-height: 1.7;
-      color: var(--ink-body);
+      color: var(--ink-secondary);
       max-width: 740px;
       margin: 0;
     }
@@ -893,7 +906,7 @@
     .stat-value {
       font-family: var(--font-serif);
       font-weight: 500;
-      font-size: 1.65rem;
+      font-size: 1.55rem;
       line-height: 1.2;
       color: var(--ink-primary);
       margin-bottom: 4px;
@@ -907,7 +920,6 @@
 
     .meta-rows {
       border-top: 1px solid var(--border-hairline);
-      margin-bottom: 30px;
     }
 
     .meta-row {
@@ -919,13 +931,18 @@
       align-items: baseline;
     }
 
+    .meta-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
     .meta-key {
       font-family: var(--font-mono);
       font-size: 10px;
       font-weight: 500;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--accent-brass);
+      color: var(--accent-gold);
     }
 
     .meta-val {
@@ -934,37 +951,19 @@
       line-height: 1.55;
     }
 
-    .leader-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .leader-email {
-      font-family: var(--font-mono);
-      font-size: 0.875rem;
-      color: var(--ink-body);
-      text-decoration: underline;
-      text-underline-offset: 4px;
-    }
-
-    .leader-email:hover {
-      color: var(--ink-primary);
-    }
-
     /* =========================================================================
        MINIMALIST FOOTER
     ========================================================================= */
     .site-footer {
       background-color: var(--bg-surface);
-      padding: 24px 0;
+      border-top: 1px solid var(--border-hairline);
+      padding: 28px 0;
     }
 
     .footer-inner {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
       font-size: 0.8125rem;
       color: var(--ink-muted);
     }
@@ -973,7 +972,7 @@
       width: 40px;
       height: 40px;
       border: 1px solid var(--border-hairline);
-      border-radius: 5px;
+      border-radius: 4px;
       background-color: var(--logo-slate);
       overflow: hidden;
       flex-shrink: 0;
@@ -1027,7 +1026,7 @@
       font-weight: 500;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--accent-brass);
+      color: var(--accent-gold);
       margin: 0 0 6px;
     }
 
@@ -1044,7 +1043,8 @@
       font-family: var(--font-mono);
       font-size: 12px;
       color: var(--ink-muted);
-      margin: 4px 0 0;
+      margin: 6px 0 0;
+      word-break: break-all;
     }
 
     .modal-close {
@@ -1077,7 +1077,7 @@
       border-radius: var(--radius);
       padding: 14px 16px;
       font-size: 0.875rem;
-      color: var(--ink-body);
+      color: var(--ink-secondary);
       line-height: 1.6;
       margin: 0 0 22px;
     }
@@ -1209,7 +1209,7 @@
         gap: 36px;
       }
       .brand-plate {
-        max-width: 280px;
+        max-width: 312px;
         margin: 0 auto;
       }
     }
@@ -1259,7 +1259,7 @@
 <body>
 
   <!-- =======================================================================
-       STICKY TOP NAVIGATION
+       TOP STICKY NAVIGATION
   ======================================================================== -->
   <header class="site-header">
     <div class="container nav-inner">
@@ -1280,7 +1280,7 @@
 
       <nav class="nav-links" aria-label="Primary Navigation">
         <a href="#architecture" class="nav-link">Architecture</a>
-        <a href="#logic" class="nav-link">Logic</a>
+        <a href="#logic" class="nav-link">The Logic</a>
         <a href="#programs" class="nav-link">Programs</a>
         <a href="#leadership" class="nav-link">Leadership</a>
         <button type="button" class="btn-primary btn-primary--sm" onclick="handleBriefingCTA(this)">
@@ -1305,7 +1305,7 @@
 
     <div id="mobileDrawer" class="mobile-drawer">
       <a href="#architecture" onclick="closeMobileMenu()">Architecture</a>
-      <a href="#logic" onclick="closeMobileMenu()">Logic</a>
+      <a href="#logic" onclick="closeMobileMenu()">The Logic</a>
       <a href="#programs" onclick="closeMobileMenu()">Programs</a>
       <a href="#leadership" onclick="closeMobileMenu()">Leadership</a>
       <button type="button" class="btn-primary mobile-cta" onclick="closeMobileMenu(); handleBriefingCTA(this);">
@@ -1317,7 +1317,7 @@
   <main id="top">
 
     <!-- =====================================================================
-         HERO SECTION (2-COLUMN EXECUTIVE LAYOUT + FULL LOGO BRAND PLATE)
+         HERO SECTION (NO BRAG STRIP BELOW IT)
     ====================================================================== -->
     <section class="hero">
       <div class="container">
@@ -1335,8 +1335,8 @@
               <button type="button" class="btn-primary" onclick="handleBriefingCTA(this)">
                 Book a Briefing
               </button>
-              <a href="#programs" class="btn-outline">
-                Explore Programs
+              <a href="#architecture" class="btn-outline">
+                Explore Architecture
               </a>
             </div>
           </div>
@@ -1364,7 +1364,7 @@
           <p class="eyebrow">01 / ARCHITECTURE</p>
           <h2 class="section-heading">Custom Cyber-Physical Hypervisors. Breadth Across Domains.</h2>
           <p class="section-lead">
-            A hostile packet buried in network traffic. An anomalous pixel in a gigapixel field. Neural activity deep inside the brain. A radio-silent hull moving through a Sea State 5 storm. A rogue satellite briefly jamming GPS. Different domains, same root problem: we reduce each to first principles and solve it with a purpose-built architecture grounded in physics of absence and hard constraints, spanning physical wavefields, cryptographic trust, and machine-scale operations. Built for off-grid sovereign clouds with customer-managed keys and zero-copy data meshes, these architectures strip out redundant data pipelines and hyperscaler overhead for orders-of-magnitude lower cost.
+            A hostile packet buried in network traffic. An anomalous pixel in a gigapixel field. Neural activity deep inside the brain. A radio-silent hull moving through a Sea State 5 storm. A rogue satellite briefly jamming GPS. Different domains, same root problem: we reduce each to first principles and solve it with a purpose-built architecture grounded in physics of absence and hard constraints, spanning physical wavefields, cryptographic trust, and machine-scale operations. Built for off-grid sovereign clouds with customer-managed keys and zero-copy data meshes, these systems strip out redundant data pipelines and hyperscaler overhead for orders-of-magnitude lower cost.
           </p>
         </div>
 
@@ -1375,60 +1375,60 @@
             <div class="tier-meta">
               <div class="tier-index">TIER 01 &middot; PHYSICAL &amp; SIGNAL LAYER</div>
               <h3 class="tier-title">Physical &amp; Signal Layer</h3>
-              <p class="tier-desc">Wavefield Inversion, Coherent Sensing &amp; Faint-Target Extraction</p>
+              <p class="tier-desc">Wavefields, Anomalies &amp; Faint-Target Extraction</p>
             </div>
             <div class="tier-vignettes tier-vignettes--4">
               <!-- 1. HGV Wake / Mach -->
               <div class="vignette-tile">
-                <svg class="vignette-svg" viewBox="0 0 76 50" fill="none" aria-hidden="true">
-                  <path d="M62 25 L10 6" stroke="#0C1829" stroke-width="1.15" />
-                  <path d="M62 25 L10 44" stroke="#0C1829" stroke-width="1.15" />
-                  <path d="M52 25 L18 14" stroke="#0C1829" stroke-width="1.15" stroke-dasharray="2.5 2.5" opacity="0.55" />
-                  <path d="M52 25 L18 36" stroke="#0C1829" stroke-width="1.15" stroke-dasharray="2.5 2.5" opacity="0.55" />
-                  <path d="M10 25 C17 20, 24 30, 31 25 C37 21, 42 28, 48 25" stroke="#0F5C45" stroke-width="1.15" />
-                  <polygon points="62,25 49,21 52,25 49,29" stroke="#0C1829" stroke-width="1.15" />
-                  <circle cx="62" cy="25" r="1.8" fill="#0F5C45" />
+                <svg class="vignette-svg" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                  <path d="M40 24 L6 8" stroke="#0C1829" stroke-width="1" />
+                  <path d="M40 24 L6 40" stroke="#0C1829" stroke-width="1" />
+                  <path d="M33 24 L11 14" stroke="#475569" stroke-width="1" stroke-dasharray="2 2" />
+                  <path d="M33 24 L11 34" stroke="#475569" stroke-width="1" stroke-dasharray="2 2" />
+                  <path d="M6 24 C11 20, 15 28, 20 24 C24 21, 28 27, 32 24" stroke="#0F5C45" stroke-width="1" />
+                  <polygon points="40,24 31,21 33,24 31,27" stroke="#0C1829" stroke-width="1" />
+                  <circle cx="40" cy="24" r="1.4" fill="#0F5C45" />
                 </svg>
                 <span class="vignette-label">HGV Wake / Mach</span>
               </div>
 
               <!-- 2. Laser Speckle -->
               <div class="vignette-tile">
-                <svg class="vignette-svg" viewBox="0 0 76 50" fill="none" aria-hidden="true">
-                  <circle cx="38" cy="25" r="18" stroke="#0C1829" stroke-width="1.15" />
-                  <circle cx="38" cy="25" r="12" stroke="#0C1829" stroke-width="1.15" stroke-dasharray="2.5 2.5" opacity="0.6" />
-                  <circle cx="38" cy="25" r="6" stroke="#0C1829" stroke-width="1.15" />
-                  <circle cx="33" cy="19" r="1.2" fill="#0C1829" />
-                  <circle cx="44" cy="17" r="1.5" fill="#0F5C45" />
-                  <circle cx="48" cy="27" r="1.1" fill="#0C1829" />
-                  <circle cx="41" cy="34" r="1.2" fill="#0C1829" />
-                  <circle cx="29" cy="30" r="1.5" fill="#0F5C45" />
-                  <circle cx="38" cy="25" r="1.4" fill="#9B7B43" />
+                <svg class="vignette-svg" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                  <circle cx="24" cy="24" r="16" stroke="#0C1829" stroke-width="1" />
+                  <circle cx="24" cy="24" r="10.5" stroke="#475569" stroke-width="1" stroke-dasharray="2 2" />
+                  <circle cx="24" cy="24" r="5" stroke="#0C1829" stroke-width="1" />
+                  <circle cx="19" cy="18" r="1.1" fill="#0C1829" />
+                  <circle cx="30" cy="17" r="1.3" fill="#0F5C45" />
+                  <circle cx="33" cy="26" r="1" fill="#475569" />
+                  <circle cx="27" cy="33" r="1.1" fill="#0C1829" />
+                  <circle cx="16" cy="29" r="1.3" fill="#0F5C45" />
+                  <circle cx="24" cy="24" r="1.2" fill="#9B7B43" />
                 </svg>
                 <span class="vignette-label">Laser Speckle</span>
               </div>
 
               <!-- 3. Maxwell Field -->
               <div class="vignette-tile">
-                <svg class="vignette-svg" viewBox="0 0 76 50" fill="none" aria-hidden="true">
-                  <line x1="6" y1="25" x2="70" y2="25" stroke="#0C1829" stroke-width="1.15" opacity="0.45" />
-                  <path d="M10 25 Q20 6 30 25 T50 25 T70 25" stroke="#0C1829" stroke-width="1.15" />
-                  <line x1="20" y1="25" x2="20" y2="15.5" stroke="#0C1829" stroke-width="1.15" />
-                  <line x1="40" y1="25" x2="40" y2="34.5" stroke="#0C1829" stroke-width="1.15" />
-                  <line x1="60" y1="25" x2="60" y2="15.5" stroke="#0C1829" stroke-width="1.15" />
-                  <path d="M10 25 Q23 34 30 25 T50 25 T70 25" stroke="#0F5C45" stroke-width="1.15" stroke-dasharray="2.5 2" />
-                  <circle cx="20" cy="15.5" r="1.5" fill="#0F5C45" />
+                <svg class="vignette-svg" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                  <line x1="4" y1="24" x2="44" y2="24" stroke="#475569" stroke-width="1" opacity="0.6" />
+                  <path d="M6 24 Q12 8 18 24 T30 24 T42 24" stroke="#0C1829" stroke-width="1" />
+                  <line x1="12" y1="24" x2="12" y2="16" stroke="#0C1829" stroke-width="1" />
+                  <line x1="24" y1="24" x2="24" y2="32" stroke="#0C1829" stroke-width="1" />
+                  <line x1="36" y1="24" x2="36" y2="16" stroke="#0C1829" stroke-width="1" />
+                  <path d="M6 24 Q14 31 18 24 T30 24 T42 24" stroke="#0F5C45" stroke-width="1" stroke-dasharray="2 2" />
+                  <circle cx="12" cy="16" r="1.3" fill="#0F5C45" />
                 </svg>
                 <span class="vignette-label">Maxwell Field</span>
               </div>
 
               <!-- 4. Orbital / Space -->
               <div class="vignette-tile">
-                <svg class="vignette-svg" viewBox="0 0 76 50" fill="none" aria-hidden="true">
-                  <path d="M8 42 Q38 24 68 42" stroke="#0C1829" stroke-width="1.15" />
-                  <ellipse cx="38" cy="24" rx="28" ry="10" transform="rotate(-14 38 24)" stroke="#0C1829" stroke-width="1.15" stroke-dasharray="3 2.5" opacity="0.65" />
-                  <path d="M53 13 L44 33 M53 13 L56 34" stroke="#9B7B43" stroke-width="1.15" opacity="0.85" />
-                  <circle cx="53" cy="13" r="2.2" fill="#0F5C45" />
+                <svg class="vignette-svg" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                  <path d="M5 39 Q24 25 43 39" stroke="#0C1829" stroke-width="1" />
+                  <ellipse cx="24" cy="23" rx="18" ry="8" transform="rotate(-16 24 23)" stroke="#475569" stroke-width="1" stroke-dasharray="2.5 2" />
+                  <path d="M35 12 L28 31 M35 12 L37 32" stroke="#9B7B43" stroke-width="1" />
+                  <circle cx="35" cy="12" r="2" fill="#0F5C45" />
                 </svg>
                 <span class="vignette-label">Orbital / Space</span>
               </div>
@@ -1448,57 +1448,55 @@
             <div class="tier-meta">
               <div class="tier-index">TIER 02 &middot; DETERMINISTIC &amp; CRYPTOGRAPHIC CORE</div>
               <h3 class="tier-title">Deterministic &amp; Cryptographic Core</h3>
-              <p class="tier-desc">Formal Safety Gating, Trust Graphs &amp; Proof Boundaries</p>
+              <p class="tier-desc">Formal Bounds, Zero-Copy Meshes &amp; Sovereign Trust</p>
             </div>
             <div class="tier-vignettes tier-vignettes--3">
-              <!-- 5. Data Mesh / Graph -->
+              <!-- 5. Zero-Copy Mesh -->
               <div class="vignette-tile">
-                <svg class="vignette-svg" viewBox="0 0 76 50" fill="none" aria-hidden="true">
-                  <line x1="14" y1="14" x2="38" y2="10" stroke="#0C1829" stroke-width="1.15" opacity="0.55" />
-                  <line x1="38" y1="10" x2="62" y2="16" stroke="#0C1829" stroke-width="1.15" opacity="0.55" />
-                  <line x1="14" y1="14" x2="26" y2="36" stroke="#0C1829" stroke-width="1.15" opacity="0.55" />
-                  <line x1="26" y1="36" x2="52" y2="38" stroke="#0C1829" stroke-width="1.15" opacity="0.55" />
-                  <line x1="62" y1="16" x2="52" y2="38" stroke="#0C1829" stroke-width="1.15" opacity="0.55" />
-                  <line x1="14" y1="14" x2="40" y2="25" stroke="#0C1829" stroke-width="1.15" />
-                  <line x1="38" y1="10" x2="40" y2="25" stroke="#0C1829" stroke-width="1.15" />
-                  <line x1="62" y1="16" x2="40" y2="25" stroke="#0C1829" stroke-width="1.15" />
-                  <line x1="26" y1="36" x2="40" y2="25" stroke="#0C1829" stroke-width="1.15" />
-                  <line x1="52" y1="38" x2="40" y2="25" stroke="#0C1829" stroke-width="1.15" />
-                  <circle cx="14" cy="14" r="2.2" fill="#0C1829" />
-                  <circle cx="38" cy="10" r="2.2" fill="#0C1829" />
-                  <circle cx="62" cy="16" r="2.2" fill="#0C1829" />
-                  <circle cx="26" cy="36" r="2.2" fill="#0C1829" />
-                  <circle cx="52" cy="38" r="2.2" fill="#0C1829" />
-                  <circle cx="40" cy="25" r="2.8" fill="#0F5C45" />
+                <svg class="vignette-svg" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                  <line x1="10" y1="13" x2="25" y2="9" stroke="#475569" stroke-width="1" />
+                  <line x1="25" y1="9" x2="39" y2="15" stroke="#475569" stroke-width="1" />
+                  <line x1="10" y1="13" x2="16" y2="35" stroke="#475569" stroke-width="1" />
+                  <line x1="16" y1="35" x2="34" y2="37" stroke="#475569" stroke-width="1" />
+                  <line x1="39" y1="15" x2="34" y2="37" stroke="#475569" stroke-width="1" />
+                  <line x1="10" y1="13" x2="25" y2="24" stroke="#0C1829" stroke-width="1" />
+                  <line x1="25" y1="9" x2="25" y2="24" stroke="#0C1829" stroke-width="1" />
+                  <line x1="39" y1="15" x2="25" y2="24" stroke="#0C1829" stroke-width="1" />
+                  <line x1="16" y1="35" x2="25" y2="24" stroke="#0C1829" stroke-width="1" />
+                  <line x1="34" y1="37" x2="25" y2="24" stroke="#0C1829" stroke-width="1" />
+                  <circle cx="10" cy="13" r="1.8" fill="#0C1829" />
+                  <circle cx="25" cy="9" r="1.8" fill="#0C1829" />
+                  <circle cx="39" cy="15" r="1.8" fill="#0C1829" />
+                  <circle cx="16" cy="35" r="1.8" fill="#0C1829" />
+                  <circle cx="34" cy="37" r="1.8" fill="#0C1829" />
+                  <circle cx="25" cy="24" r="2.3" fill="#0F5C45" />
                 </svg>
-                <span class="vignette-label">Data Mesh / Graph</span>
+                <span class="vignette-label">Zero-Copy Mesh</span>
               </div>
 
-              <!-- 6. Post-Quantum Lattice -->
+              <!-- 6. PQ Lattice / CMK -->
               <div class="vignette-tile">
-                <svg class="vignette-svg" viewBox="0 0 76 50" fill="none" aria-hidden="true">
-                  <polygon points="38,7 59,18 59,32 38,43 17,32 17,18" stroke="#0C1829" stroke-width="1.15" opacity="0.6" />
-                  <line x1="17" y1="18" x2="38" y2="29" stroke="#0C1829" stroke-width="1.15" opacity="0.5" />
-                  <line x1="59" y1="18" x2="38" y2="29" stroke="#0C1829" stroke-width="1.15" opacity="0.5" />
-                  <line x1="38" y1="29" x2="38" y2="43" stroke="#0C1829" stroke-width="1.15" opacity="0.5" />
-                  <line x1="27" y1="13" x2="49" y2="24" stroke="#0C1829" stroke-width="1.15" stroke-dasharray="2 2" opacity="0.45" />
-                  <line x1="49" y1="13" x2="27" y2="24" stroke="#0C1829" stroke-width="1.15" stroke-dasharray="2 2" opacity="0.45" />
-                  <line x1="38" y1="29" x2="38" y2="9" stroke="#0F5C45" stroke-width="1.15" />
-                  <line x1="38" y1="29" x2="57" y2="19" stroke="#9B7B43" stroke-width="1.15" />
-                  <circle cx="38" cy="29" r="2.2" fill="#0F5C45" />
+                <svg class="vignette-svg" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                  <polygon points="24,6 39,15 39,33 24,42 9,33 9,15" stroke="#0C1829" stroke-width="1" />
+                  <line x1="9" y1="15" x2="24" y2="24" stroke="#475569" stroke-width="1" />
+                  <line x1="39" y1="15" x2="24" y2="24" stroke="#475569" stroke-width="1" />
+                  <line x1="24" y1="24" x2="24" y2="42" stroke="#475569" stroke-width="1" />
+                  <rect x="20" y="21" width="8" height="7" rx="1" stroke="#0F5C45" stroke-width="1" fill="#FFFFFF" />
+                  <path d="M22 21 V18.5 A2 2 0 0 1 26 18.5 V21" stroke="#0F5C45" stroke-width="1" />
+                  <circle cx="24" cy="24.5" r="1" fill="#9B7B43" />
                 </svg>
-                <span class="vignette-label">PQ Lattice</span>
+                <span class="vignette-label">PQ Lattice / CMK</span>
               </div>
 
               <!-- 7. Boundary Gate -->
               <div class="vignette-tile">
-                <svg class="vignette-svg" viewBox="0 0 76 50" fill="none" aria-hidden="true">
-                  <path d="M19 9 H12 V41 H19" stroke="#0C1829" stroke-width="1.15" />
-                  <path d="M57 9 H64 V41 H57" stroke="#0C1829" stroke-width="1.15" />
-                  <line x1="15" y1="14" x2="61" y2="14" stroke="#0F5C45" stroke-width="1.15" stroke-dasharray="3 2" />
-                  <line x1="15" y1="36" x2="61" y2="36" stroke="#0F5C45" stroke-width="1.15" stroke-dasharray="3 2" />
-                  <path d="M8 25 L21 25 C27 14, 33 14, 38 25 C43 36, 49 36, 55 23 L68 23" stroke="#0C1829" stroke-width="1.15" />
-                  <circle cx="38" cy="25" r="2" fill="#0F5C45" />
+                <svg class="vignette-svg" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                  <path d="M13 8 H8 V40 H13" stroke="#0C1829" stroke-width="1" />
+                  <path d="M35 8 H40 V40 H35" stroke="#0C1829" stroke-width="1" />
+                  <line x1="10" y1="14" x2="38" y2="14" stroke="#0F5C45" stroke-width="1" stroke-dasharray="2.5 2" />
+                  <line x1="10" y1="34" x2="38" y2="34" stroke="#0F5C45" stroke-width="1" stroke-dasharray="2.5 2" />
+                  <path d="M4 24 L13 24 C17 14, 21 14, 24 24 C27 34, 31 34, 35 22 L44 22" stroke="#0C1829" stroke-width="1" />
+                  <circle cx="24" cy="24" r="1.8" fill="#0F5C45" />
                 </svg>
                 <span class="vignette-label">Boundary Gate</span>
               </div>
@@ -1518,66 +1516,67 @@
             <div class="tier-meta">
               <div class="tier-index">TIER 03 &middot; OPERATIONAL &amp; INDUSTRIAL REACH</div>
               <h3 class="tier-title">Operational &amp; Industrial Reach</h3>
-              <p class="tier-desc">Autonomous AI Containment &amp; Physical Systems Execution</p>
+              <p class="tier-desc">Machine-Scale Autonomy, Biology &amp; Critical Supply</p>
             </div>
             <div class="tier-vignettes tier-vignettes--4">
               <!-- 8. AI Agent Fleet -->
               <div class="vignette-tile">
-                <svg class="vignette-svg" viewBox="0 0 76 50" fill="none" aria-hidden="true">
-                  <rect x="14" y="8" width="48" height="34" rx="4" stroke="#0F5C45" stroke-width="1.15" stroke-dasharray="3 2.5" />
-                  <circle cx="27" cy="19" r="2" fill="#0C1829" />
-                  <circle cx="38" cy="19" r="2" fill="#0C1829" />
-                  <circle cx="49" cy="19" r="2" fill="#0C1829" />
-                  <circle cx="27" cy="31" r="2" fill="#0C1829" />
-                  <circle cx="38" cy="31" r="2.2" fill="#0F5C45" />
-                  <circle cx="49" cy="31" r="2" fill="#0C1829" />
-                  <line x1="27" y1="19" x2="38" y2="19" stroke="#0C1829" stroke-width="1.15" opacity="0.5" />
-                  <line x1="38" y1="19" x2="49" y2="31" stroke="#0C1829" stroke-width="1.15" opacity="0.5" />
+                <svg class="vignette-svg" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                  <circle cx="24" cy="24" r="16" stroke="#0F5C45" stroke-width="1" stroke-dasharray="3 2" />
+                  <line x1="17" y1="19" x2="24" y2="19" stroke="#475569" stroke-width="1" />
+                  <line x1="24" y1="19" x2="31" y2="29" stroke="#475569" stroke-width="1" />
+                  <line x1="17" y1="29" x2="24" y2="29" stroke="#475569" stroke-width="1" />
+                  <circle cx="17" cy="19" r="1.8" fill="#0C1829" />
+                  <circle cx="24" cy="19" r="1.8" fill="#0C1829" />
+                  <circle cx="31" cy="19" r="1.8" fill="#0C1829" />
+                  <circle cx="17" cy="29" r="1.8" fill="#0C1829" />
+                  <circle cx="24" cy="29" r="2" fill="#0F5C45" />
+                  <circle cx="31" cy="29" r="1.8" fill="#0C1829" />
                 </svg>
                 <span class="vignette-label">AI Agent Fleet</span>
               </div>
 
               <!-- 9. Protein Kinematics -->
               <div class="vignette-tile">
-                <svg class="vignette-svg" viewBox="0 0 76 50" fill="none" aria-hidden="true">
-                  <path d="M12 32 C17 12, 25 12, 30 25 C35 38, 43 38, 48 25 C53 12, 60 12, 64 29" stroke="#0C1829" stroke-width="1.15" />
-                  <path d="M12 20 C17 38, 25 38, 30 25 C35 12, 43 12, 48 25 C53 38, 60 38, 64 19" stroke="#0C1829" stroke-width="1.15" stroke-dasharray="2.5 2" opacity="0.55" />
-                  <circle cx="30" cy="25" r="2" fill="#0F5C45" />
-                  <circle cx="48" cy="25" r="2" fill="#9B7B43" />
+                <svg class="vignette-svg" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                  <path d="M7 31 C11 11, 16 11, 20 24 C24 37, 29 37, 33 24 C37 11, 41 11, 43 28" stroke="#0C1829" stroke-width="1" />
+                  <path d="M7 19 C11 37, 16 37, 20 24 C24 11, 29 11, 33 24 C37 37, 41 37, 43 18" stroke="#475569" stroke-width="1" stroke-dasharray="2 2" />
+                  <circle cx="20" cy="24" r="1.8" fill="#0F5C45" />
+                  <circle cx="33" cy="24" r="1.8" fill="#9B7B43" />
                 </svg>
                 <span class="vignette-label">Protein Kinematics</span>
               </div>
 
               <!-- 10. Factory Floor -->
               <div class="vignette-tile">
-                <svg class="vignette-svg" viewBox="0 0 76 50" fill="none" aria-hidden="true">
-                  <line x1="8" y1="38" x2="68" y2="38" stroke="#0C1829" stroke-width="1.15" />
-                  <rect x="42" y="29" width="15" height="9" stroke="#0C1829" stroke-width="1.15" opacity="0.65" />
-                  <rect x="16" y="33" width="11" height="5" stroke="#0C1829" stroke-width="1.15" />
-                  <line x1="21.5" y1="33" x2="30" y2="16" stroke="#0C1829" stroke-width="1.15" />
-                  <line x1="30" y1="16" x2="48" y2="21" stroke="#0C1829" stroke-width="1.15" />
-                  <line x1="48" y1="21" x2="49.5" y2="27" stroke="#0F5C45" stroke-width="1.15" />
-                  <circle cx="30" cy="16" r="1.8" fill="#0C1829" />
-                  <circle cx="48" cy="21" r="1.8" fill="#0F5C45" />
+                <svg class="vignette-svg" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                  <line x1="6" y1="38" x2="42" y2="38" stroke="#0C1829" stroke-width="1" />
+                  <rect x="27" y="29" width="11" height="9" stroke="#475569" stroke-width="1" />
+                  <rect x="10" y="33" width="8" height="5" stroke="#0C1829" stroke-width="1" />
+                  <line x1="14" y1="33" x2="20" y2="15" stroke="#0C1829" stroke-width="1" />
+                  <line x1="20" y1="15" x2="32" y2="20" stroke="#0C1829" stroke-width="1" />
+                  <line x1="32" y1="20" x2="32.5" y2="27" stroke="#0F5C45" stroke-width="1" />
+                  <circle cx="20" cy="15" r="1.5" fill="#0C1829" />
+                  <circle cx="32" cy="20" r="1.5" fill="#0F5C45" />
                 </svg>
                 <span class="vignette-label">Factory Floor</span>
               </div>
 
               <!-- 11. Rare-Earth Supply -->
               <div class="vignette-tile">
-                <svg class="vignette-svg" viewBox="0 0 76 50" fill="none" aria-hidden="true">
-                  <line x1="12" y1="16" x2="29" y2="25" stroke="#0C1829" stroke-width="1.15" opacity="0.55" />
-                  <line x1="12" y1="34" x2="29" y2="25" stroke="#0C1829" stroke-width="1.15" opacity="0.55" />
-                  <line x1="47" y1="25" x2="64" y2="14" stroke="#0C1829" stroke-width="1.15" />
-                  <line x1="47" y1="25" x2="64" y2="25" stroke="#0C1829" stroke-width="1.15" />
-                  <line x1="47" y1="25" x2="64" y2="36" stroke="#0C1829" stroke-width="1.15" />
-                  <polygon points="38,15 47,20 47,30 38,35 29,30 29,20" stroke="#9B7B43" stroke-width="1.15" />
-                  <circle cx="38" cy="25" r="2" fill="#0F5C45" />
-                  <circle cx="12" cy="16" r="1.8" fill="#0C1829" />
-                  <circle cx="12" cy="34" r="1.8" fill="#0C1829" />
-                  <circle cx="64" cy="14" r="1.8" fill="#0C1829" />
-                  <circle cx="64" cy="25" r="1.8" fill="#0C1829" />
-                  <circle cx="64" cy="36" r="1.8" fill="#0C1829" />
+                <svg class="vignette-svg" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                  <line x1="8" y1="15" x2="18" y2="24" stroke="#475569" stroke-width="1" />
+                  <line x1="8" y1="33" x2="18" y2="24" stroke="#475569" stroke-width="1" />
+                  <line x1="30" y1="24" x2="40" y2="13" stroke="#0C1829" stroke-width="1" />
+                  <line x1="30" y1="24" x2="40" y2="24" stroke="#0C1829" stroke-width="1" />
+                  <line x1="30" y1="24" x2="40" y2="35" stroke="#0C1829" stroke-width="1" />
+                  <polygon points="24,16 30,20 30,28 24,32 18,28 18,20" stroke="#9B7B43" stroke-width="1" />
+                  <circle cx="24" cy="24" r="1.7" fill="#0F5C45" />
+                  <circle cx="8" cy="15" r="1.5" fill="#0C1829" />
+                  <circle cx="8" cy="33" r="1.5" fill="#0C1829" />
+                  <circle cx="40" cy="13" r="1.5" fill="#0C1829" />
+                  <circle cx="40" cy="24" r="1.5" fill="#0C1829" />
+                  <circle cx="40" cy="35" r="1.5" fill="#0C1829" />
                 </svg>
                 <span class="vignette-label">Rare-Earth Supply</span>
               </div>
@@ -1594,25 +1593,25 @@
     <section id="logic" class="section section--alabaster">
       <div class="container">
         <p class="eyebrow">02 / THE LOGIC</p>
-        <h2 class="section-heading">Why probabilistic defaults break in critical domains.</h2>
+        <h2 class="section-heading">Why probabilistic defaults fail under mission stress.</h2>
 
         <div class="logic-grid">
           <div class="logic-card">
-            <p class="logic-label">01. The Gap</p>
+            <p class="logic-label">01. THE GAP</p>
             <p class="logic-text">
-              Autonomous AI agents and probabilistic models deploy faster than humans can audit, govern, or stop them.
+              Autonomous AI agents and probabilistic models deploy faster than human teams can manually audit, govern, or stop them.
             </p>
           </div>
           <div class="logic-card">
-            <p class="logic-label">02. The Requirement</p>
+            <p class="logic-label">02. THE REQUIREMENT</p>
             <p class="logic-text">
-              Defense missions, critical infrastructure, and global enterprises cannot run on statistical guesses.
+              Defense missions, sovereign infrastructure, and global enterprises cannot stake safety, security, or margins on statistical guesses.
             </p>
           </div>
           <div class="logic-card logic-card--accent">
-            <p class="logic-label">03. The Approach</p>
+            <p class="logic-label">03. THE APPROACH</p>
             <p class="logic-text">
-              We bound software and physical systems with formal math, cryptography, and four decades of real-world engineering, from silicon roots-of-trust to cloud and sensor arrays.
+              We engineer hard mathematical, physical, and cryptographic boundaries before systems execute, from silicon roots-of-trust to sensor arrays and off-grid clouds.
             </p>
           </div>
         </div>
@@ -1625,12 +1624,12 @@
     <section id="programs" class="section section--white">
       <div class="container">
         <p class="eyebrow">03 / PROGRAMS &amp; PLATFORMS</p>
-        <h2 class="section-heading">Protected R&amp;D Vault &amp; Commercial Platforms</h2>
+        <h2 class="section-heading">R&amp;D Programs &amp; Commercial Platforms</h2>
         <p class="section-lead">
-          Active research portals and client deployments are access-protected. Request credentials to inspect live instrumentation and technical dossiers.
+          All institutional R&amp;D portals and private client platforms are access-protected. Request credentials for live demonstrations or technical briefings.
         </p>
 
-        <p class="sub-label">PRIMARY R&amp;D PROGRAMS</p>
+        <p class="sub-label">INSTITUTIONAL R&amp;D VAULT</p>
         <div id="coreProgramsGrid" class="programs-grid"></div>
 
         <div class="archive-toggle-wrap">
@@ -1642,7 +1641,7 @@
             aria-controls="archiveProgramsGrid"
             onclick="toggleArchive()"
           >
-            <span id="archiveToggleText">View Additional R&amp;D Programs (4)</span>
+            <span id="archiveToggleText">Show 4 Additional R&amp;D Programs</span>
             <svg id="archiveChevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" />
             </svg>
@@ -1657,20 +1656,26 @@
             <button
               type="button"
               class="platform-card"
-              onclick="openPortalModal('Agiparel', 'agiparel.empowerai.us', 'Client Access', this)"
+              onclick="openPortalModal('Agiparel', 'Commercial Automation Suite', 'https://agiparel.empowerai.us/', this)"
             >
               <div>
                 <div class="platform-header">
                   <h3 class="platform-name">Agiparel</h3>
-                  <span class="badge-pill badge-pill--brass">Client Access</span>
+                  <span class="badge-pill badge-pill--gold">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <rect x="5" y="11" width="14" height="9" rx="1.5" />
+                      <path d="M8.5 11V7.5a3.5 3.5 0 0 1 7 0V11" />
+                    </svg>
+                    Client Access
+                  </span>
                 </div>
                 <p class="platform-desc">
-                  Agents-based garment factory automation suite delivering cost efficiency, deterministic line optimizations, and proof-based operations.
+                  Agent-based garment factory automation delivering proof-based operations, scheduling optimization, and measurable floor cost efficiency.
                 </p>
               </div>
               <div class="platform-action">
                 <span>agiparel.empowerai.us</span>
-                <span>Open Portal -&gt;</span>
+                <span>Protected Portal -&gt;</span>
               </div>
             </button>
 
@@ -1687,7 +1692,7 @@
                   <span class="badge-pill badge-pill--green">Public Platform</span>
                 </div>
                 <p class="platform-desc">
-                  A life changing longitudinal healthcare &amp; adherence improvement system. Forms and evolves digital twins for life.
+                  A life-changing longitudinal healthcare &amp; adherence improvement system. Forms and evolves digital twins for life.
                 </p>
               </div>
               <div class="platform-action">
@@ -1701,7 +1706,7 @@
     </section>
 
     <!-- =====================================================================
-         SECTION 04 / LEADERSHIP
+         SECTION 04 / LEADERSHIP (SINGLE INSTANCE, ZERO REPETITION)
     ====================================================================== -->
     <section id="leadership" class="section section--alabaster">
       <div class="container">
@@ -1725,19 +1730,19 @@
               <h3 class="leader-name">Sunil Jain, MSEE</h3>
               <p class="leader-title">Co-Founder &amp; Principal Investigator</p>
               <p class="leader-bio">
-                Spanning four decades of silicon-to-cloud systems engineering and enterprise leadership across Intel, Booz Allen Hamilton, SAP, and Cisco, Sunil leads CyberinQ's first-principles research across defense sensing, sovereign cryptography, and deterministic AI governance.
+                Sunil leads CyberinQ's first-principles research, rapid prototyping, and executive advisory practice. Having engineered and led mission-critical programs across Intel, Booz Allen Hamilton, SAP, and Cisco, he bridges silicon-level hardware rigor with cloud-scale security and operational systems.
               </p>
             </div>
           </div>
 
           <div class="stats-grid">
             <div class="stat-cell">
-              <div class="stat-value">40+</div>
-              <div class="stat-label">Years Engineering</div>
+              <div class="stat-value">40+ Years</div>
+              <div class="stat-label">Silicon-to-Cloud Engineering</div>
             </div>
             <div class="stat-cell">
-              <div class="stat-value">27+</div>
-              <div class="stat-label">Years Enterprise Leadership</div>
+              <div class="stat-value">27+ Years</div>
+              <div class="stat-label">Enterprise &amp; R&amp;D Leadership</div>
             </div>
             <div class="stat-cell">
               <div class="stat-value">15</div>
@@ -1745,103 +1750,19 @@
             </div>
             <div class="stat-cell">
               <div class="stat-value">Johns Hopkins</div>
-              <div class="stat-label">IRB Research</div>
+              <div class="stat-label">IRB Clinical Research</div>
             </div>
           </div>
 
           <div class="meta-rows">
             <div class="meta-row">
               <span class="meta-key">Advisory Focus</span>
-              <span class="meta-val">Enterprise / DARPA / DoD S&amp;T, Autonomous AI Governance, Sovereign Cryptography, Faint-Signal Sensing</span>
+              <span class="meta-val">Enterprise / DARPA / DoD R&amp;D &middot; Sovereign AI Governance &middot; Post-Quantum Cryptography &middot; Cyber-Physical Sensing</span>
             </div>
             <div class="meta-row">
               <span class="meta-key">Available For</span>
-              <span class="meta-val">C-Suite &amp; Ministerial Retainers, Board Advisory, Executive Briefings &amp; Roundtables, Defense Teaming</span>
+              <span class="meta-val">Executive &amp; Board Advisory &middot; Ministerial &amp; Policy Briefings &middot; Technical Roundtables &middot; Defense Teaming</span>
             </div>
-            <div class="meta-row">
-              <span class="meta-key">Direct Contact</span>
-              <span class="meta-val">
-                <a id="leadershipEmailLink" href="mailto:sunil@empowerai.us" class="leader-email">sunil@empowerai.us</a>
-              </span>
-            </div>
-          </div>
-
-          <div class="leader-actions">
-            <button type="button" class="btn-primary" onclick="handleBriefingCTA(this)">
-              Schedule an Executive Briefing
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =====================================================================
-         SECTION 04 / LEADERSHIP
-    ====================================================================== -->
-    <section id="leadership" class="section section--alabaster">
-      <div class="container">
-        <p class="eyebrow">04 / LEADERSHIP</p>
-        <h2 class="section-heading">Meet Our Principal Investigator</h2>
-
-        <div class="leadership-card">
-          <div class="leader-top">
-            <div class="portrait-frame">
-              <img
-                id="piHeadshotImg"
-                alt="Sunil Jain, MSEE"
-                referrerpolicy="no-referrer"
-                class="portrait-img"
-              />
-              <span class="portrait-monogram" aria-hidden="true">SJ</span>
-              <span class="portrait-rule" aria-hidden="true"></span>
-            </div>
-
-            <div>
-              <h3 class="leader-name">Sunil Jain, MSEE</h3>
-              <p class="leader-title">Co-Founder &amp; Principal Investigator</p>
-              <p class="leader-bio">
-                Spanning four decades of silicon-to-cloud architecture, enterprise transformation, and advanced R&amp;D across Intel, Booz Allen Hamilton, SAP, and Cisco, Sunil Jain leads CyberinQ's first-principles research, executive advisory, and deep-tech commercialization programs.
-              </p>
-            </div>
-          </div>
-
-          <div class="stats-grid">
-            <div class="stat-cell">
-              <div class="stat-value">40+</div>
-              <div class="stat-label">Years Engineering</div>
-            </div>
-            <div class="stat-cell">
-              <div class="stat-value">27+</div>
-              <div class="stat-label">Years Enterprise Leadership</div>
-            </div>
-            <div class="stat-cell">
-              <div class="stat-value">15</div>
-              <div class="stat-label">U.S. Patents</div>
-            </div>
-            <div class="stat-cell">
-              <div class="stat-value">JHU IRB</div>
-              <div class="stat-label">Clinical Research Approved</div>
-            </div>
-          </div>
-
-          <div class="meta-rows">
-            <div class="meta-row">
-              <span class="meta-key">Advisory Focus</span>
-              <span class="meta-val">Enterprise / DARPA / DoD R&amp;D, Autonomous AI Governance, Sovereign Cryptography, Deep-Tech Strategy</span>
-            </div>
-            <div class="meta-row">
-              <span class="meta-key">Available For</span>
-              <span class="meta-val">Executive &amp; Board Retainers, Ministerial &amp; Policy Advisory, Commercial Licensing, Roundtables, Defense Teaming</span>
-            </div>
-          </div>
-
-          <div class="leader-actions">
-            <button type="button" class="btn-primary" onclick="handleBriefingCTA(this)">
-              Schedule an Executive Briefing
-            </button>
-            <a id="leadershipEmailLink" href="mailto:sunil@empowerai.us" class="leader-email">
-              sunil@empowerai.us
-            </a>
           </div>
         </div>
       </div>
@@ -1878,9 +1799,9 @@
     <div class="modal-dialog">
       <div class="modal-head">
         <div>
-          <p id="portalModalBadge" class="modal-kicker">PROTECTED PORTAL</p>
+          <p id="portalModalCategory" class="modal-kicker">PROTECTED PORTAL</p>
           <h3 id="portalModalTitle" class="modal-title">Program</h3>
-          <p id="portalModalDomain" class="modal-domain">domain.empowerai.us</p>
+          <p id="portalModalUrl" class="modal-domain">https://empowerai.us/</p>
         </div>
         <button type="button" class="modal-close" aria-label="Close modal" onclick="closeModal('portalModal')">
           &times;
@@ -1888,21 +1809,21 @@
       </div>
       <div class="modal-body">
         <p class="modal-notice">
-          This portal is access-protected. Request credentials to inspect live instrumentation and technical dossiers, or proceed to sign in if you already hold active authorization.
+          This environment is access-protected. Authorized sponsors and partners may sign in directly, or request credentials for a technical demonstration.
         </p>
         <div class="modal-actions">
-          <button type="button" class="btn-primary" onclick="switchToAccessRequest()">
-            Request Portal Access
-          </button>
           <a
             id="portalProceedLink"
             href="#"
             target="_blank"
             rel="noopener noreferrer"
-            class="btn-outline"
+            class="btn-primary"
           >
-            Proceed to Authorized Sign-In
+            Proceed to Portal Sign-In
           </a>
+          <button type="button" class="btn-outline" onclick="switchToAccessRequest()">
+            Request Access Credentials
+          </button>
         </div>
       </div>
     </div>
@@ -1929,41 +1850,34 @@
         </button>
       </div>
       <div class="modal-body">
-        <div id="calendarBanner" class="modal-notice" style="display: none;">
-          <p style="margin: 0 0 12px;">Direct executive calendar scheduling is available.</p>
-          <a id="calendarDirectBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary btn-primary--sm">
-            Open Calendar Booking
-          </a>
-        </div>
-
         <label class="field-label">Select Topic</label>
         <div id="topicChips" class="chip-group"></div>
 
         <div class="field-grid">
           <div>
-            <label for="reqName" class="field-label">Name</label>
+            <label for="reqName" class="field-label">Name (Optional)</label>
             <input id="reqName" type="text" class="field-input" placeholder="Your name" />
           </div>
           <div>
-            <label for="reqOrg" class="field-label">Organization</label>
+            <label for="reqOrg" class="field-label">Organization (Optional)</label>
             <input id="reqOrg" type="text" class="field-input" placeholder="Agency or company" />
           </div>
         </div>
 
         <div class="field-wrap">
-          <label for="reqNotes" class="field-label">Notes</label>
+          <label for="reqNotes" class="field-label">Notes (Optional)</label>
           <textarea id="reqNotes" class="field-textarea" placeholder="Briefing focus, portal name, or preferred dates"></textarea>
         </div>
 
         <div class="modal-actions">
           <button type="button" class="btn-primary" onclick="composeBriefingEmail()">
-            Open Email Draft
+            Send Email Request
           </button>
           <button type="button" id="copyEmailBtn" class="btn-outline" onclick="copyRequestSummary()">
             Copy Request Summary
           </button>
         </div>
-        <p id="copyFeedback" class="copy-feedback">Copied request summary to clipboard.</p>
+        <p id="copyFeedback" class="copy-feedback" role="status" aria-live="polite">Copied to clipboard</p>
       </div>
     </div>
   </div>
@@ -1974,12 +1888,12 @@
   <script>
     const SITE_CONFIG = {
       contactEmail: 'sunil@empowerai.us',
-      googleCalendarBookingUrl: '',
-      logoUrl: './CyberinQ_Logo_small.png',
-      headshotUrl: 'https://media.licdn.com/dms/image/v2/C5603AQHANXiQGygrcQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1647461700243?e=1799884800&v=beta&t=n8uFBpZP_OMePNBTOXvju4c1-xer9_89oMtVuFK1wOc'
+      googleCalendarBookingUrl: '', // Paste live Google Calendar Appointment Schedule URL here
+      headshotUrl: 'https://media.licdn.com/dms/image/v2/C5603AQHANXiQGygrcQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1647461700243?e=1799884800&v=beta&t=n8uFBpZP_OMePNBTOXvju4c1-xer9_89oMtVuFK1wOc',
+      logoUrl: './CyberinQ_Logo_small.png'
     };
 
-    // 1:1 Slate SVG Fallback preserving the full square logo proportions and bottom tagline
+    // 1:1 Dark-Slate SVG Fallback preserving the full square logo proportions
     const LOGO_FALLBACK_SVG =
       'data:image/svg+xml;charset=UTF-8,' +
       encodeURIComponent(
@@ -2000,104 +1914,105 @@
 
     const PRIMARY_PROGRAMS = [
       {
-        name: 'WIND-SWaP',
-        domain: 'windswap.empowerai.us · Non-Invasive BCI',
-        rawDomain: 'windswap.empowerai.us',
-        desc: 'Wavefield inversion and neuromorphic deterministic low-SWaP sensing resolving single-unit cortical activity through intact skull and scalp tissue.'
-      },
-      {
         name: 'MANIFOLD',
-        domain: 'manifold.empowerai.us · Multi-Domain Observability',
-        rawDomain: 'manifold.empowerai.us',
-        desc: 'Strategic target extraction across Space, Air, and Sea tensors using stochastic jump-diffusion handling and dynamic covariance.'
+        category: 'Multi-Domain Observability',
+        url: 'https://manifold.empowerai.us/',
+        desc: 'Strategic target extraction across space, air, and sea tensors with stochastic jump-diffusion handling and dynamic covariance.'
       },
       {
         name: 'ORTHOGON',
-        domain: 'orthogon.empowerai.us · Sovereign Cyber & Trust',
-        rawDomain: 'orthogon.empowerai.us',
-        desc: 'Trust graphs and cryptographic constraints enforced at machine speed to govern autonomous enterprise and defense networks.'
+        category: 'Sovereign Cyber & AI Governance',
+        url: 'https://orthogon.empowerai.us/',
+        desc: 'Cryptographic trust graphs and deterministic policy constraints enforced at machine speed across enterprise networks and agents.'
       },
       {
-        name: 'MATHBAC',
-        domain: 'mathbac.empowerai.us · Ghost Track & Consensus',
-        rawDomain: 'mathbac.empowerai.us',
-        desc: 'State-consistent coordination framework engineered for distributed consensus, anomaly isolation, and deterministic fault tolerance.'
+        name: 'WIND-SWaP',
+        category: 'Non-Invasive Neural Sensing',
+        url: 'https://windswap.empowerai.us/',
+        desc: 'Wavefield inversion and neuromorphic low-SWaP sensing engineered to resolve cortical neural activity through intact tissue.'
       },
       {
         name: 'cVITALS',
-        domain: 'cvitals.empowerai.us · Zero-Contact Biophysical Sensing',
-        rawDomain: 'cvitals.empowerai.us',
-        desc: 'Multi-modal physiological synthetic apertures delivering non-invasive sensor fusion for neonatal and critical care monitoring.'
+        category: 'Zero-Contact Biophysical Sensing',
+        url: 'https://cvitals.empowerai.us/',
+        desc: 'Multi-modal physiological synthetic apertures and non-invasive sensor fusion for zero-contact NICU and clinical monitoring.'
       },
       {
-        name: 'PROTEUS',
-        domain: 'proteus.empowerai.us · Molecular Kinematics',
-        rawDomain: 'proteus.empowerai.us',
-        desc: 'Deterministic transition pathway mapping and conformational control for complex macromolecular structures.'
+        name: 'MATHBAC',
+        category: 'Distributed Consensus',
+        url: 'https://mathbac.empowerai.us/',
+        desc: 'State-consistent coordination framework for distributed consensus, fault isolation, and deterministic verification.'
+      },
+      {
+        name: 'SMORE',
+        category: 'Orbital & Space Systems',
+        url: 'https://amdae.empowerai.us/',
+        desc: 'Space domain awareness and orbital systems modeled as constrained state evolution under contested conditions.'
       }
     ];
 
     const ARCHIVE_PROGRAMS = [
       {
-        name: 'SMORE',
-        domain: 'amdae.empowerai.us · Space Systems',
-        rawDomain: 'amdae.empowerai.us',
-        desc: 'Orbital systems modeled and controlled as constrained state evolution.'
-      },
-      {
-        name: 'NASCENT',
-        domain: 'nascent.empowerai.us · Geoeconomics',
-        rawDomain: 'nascent.empowerai.us',
-        desc: 'Critical rare-earth and industrial supply chains modeled as flow constraints on dynamic graphs.'
+        name: 'PROTEUS',
+        category: 'Molecular Kinematics',
+        url: 'https://proteus.empowerai.us/',
+        desc: 'Deterministic transition pathway mapping and conformational control for macromolecular structures.'
       },
       {
         name: 'VITAL',
-        domain: 'vital.empowerai.us · Cardiovascular Digital Twin',
-        rawDomain: 'vital.empowerai.us',
-        desc: 'Multi-modal Bayesian fusion and edge-to-cloud model predictive control for physiological state tracking.'
+        category: 'Cardiovascular Digital Twin',
+        url: 'https://vital.empowerai.us/',
+        desc: 'Edge-to-cloud model predictive control and multi-modal Bayesian fusion for biophysical modeling.'
+      },
+      {
+        name: 'NASCENT',
+        category: 'Geoeconomics & Supply Chains',
+        url: 'https://nascent.empowerai.us/',
+        desc: 'Critical supply chains and rare-earth flows modeled as constrained dynamic graphs.'
       },
       {
         name: 'SMASH',
-        domain: 'smash.empowerai.us · Materials & Chemistry',
-        rawDomain: 'smash.empowerai.us',
-        desc: 'Material transformations modeled and verified through strict thermodynamic constraints.'
+        category: 'Materials & Chemistry',
+        url: 'https://smash.empowerai.us/',
+        desc: 'Material transformations and synthesis pathways modeled through thermodynamic constraints.'
       }
     ];
 
     const BRIEFING_TOPICS = [
-      'Defense R&D / Teaming',
+      'Defense R&D & Teaming',
       'Enterprise AI Governance',
-      'Portal Credentials',
-      'Commercial Licensing (Agiparel / MedsAI)',
-      'Executive Advisory'
+      'Commercial Licensing',
+      'Portal Access Request'
     ];
 
     let activeTopic = BRIEFING_TOPICS[0];
     let activePortalName = '';
-    let activePortalDomain = '';
+    let activePortalUrl = '';
     let lastFocusedEl = null;
     let archiveOpen = false;
 
-    const LOCK_SVG = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8.5 11V7.5a3.5 3.5 0 0 1 7 0V11"/></svg>';
+    const LOCK_SVG = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8.5 11V7.5a3.5 3.5 0 0 1 7 0V11"/></svg>';
 
     function escapeAttr(str) {
       return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
     }
 
     function renderProgramCard(item) {
-      const targetDomain = item.rawDomain || item.domain;
       return (
         '<button type="button" class="program-card" onclick="openPortalModal(\'' +
         escapeAttr(item.name) + '\', \'' +
-        escapeAttr(targetDomain) + '\', \'Protected Portal\', this)">' +
+        escapeAttr(item.category) + '\', \'' +
+        escapeAttr(item.url) + '\', this)">' +
           '<div>' +
+            '<div class="program-top">' +
+              '<span class="program-category">' + item.category + '</span>' +
+              '<span class="program-lock" aria-hidden="true">' + LOCK_SVG + '</span>' +
+            '</div>' +
             '<h3 class="program-name">' + item.name + '</h3>' +
-            '<p class="program-domain">' + item.domain + '</p>' +
             '<p class="program-desc">' + item.desc + '</p>' +
           '</div>' +
           '<div class="program-footer">' +
-            '<span class="program-badge">' + LOCK_SVG + '<span>Protected Portal</span></span>' +
-            '<span>-&gt;</span>' +
+            '<span>Protected Portal -&gt;</span>' +
           '</div>' +
         '</button>'
       );
@@ -2172,30 +2087,30 @@
       btn.setAttribute('aria-expanded', archiveOpen ? 'true' : 'false');
       text.textContent = archiveOpen
         ? 'Hide Additional R&D Programs'
-        : 'View Additional R&D Programs (4)';
+        : 'Show 4 Additional R&D Programs';
       chevron.style.transform = archiveOpen ? 'rotate(180deg)' : 'rotate(0deg)';
     }
 
-    function openPortalModal(name, domain, badge, triggerEl) {
+    function openPortalModal(name, category, url, triggerEl) {
       if (triggerEl) lastFocusedEl = triggerEl;
       activePortalName = name;
-      activePortalDomain = domain;
-      document.getElementById('portalModalBadge').textContent = badge || 'Protected Portal';
+      activePortalUrl = url;
+      document.getElementById('portalModalCategory').textContent = category || 'Protected Portal';
       document.getElementById('portalModalTitle').textContent = name;
-      document.getElementById('portalModalDomain').textContent = domain;
-      document.getElementById('portalProceedLink').href = 'https://' + domain + '/';
+      document.getElementById('portalModalUrl').textContent = url;
+      document.getElementById('portalProceedLink').href = url;
       openModal('portalModal');
     }
 
     function switchToAccessRequest() {
       closeModal('portalModal', true);
-      activeTopic = 'Portal Credentials';
+      activeTopic = 'Portal Access Request';
       renderTopicChips();
       const notes = document.getElementById('reqNotes');
       if (notes) {
         notes.value =
-          'Requesting portal credentials and technical briefing for ' +
-          activePortalName + ' (' + activePortalDomain + ').';
+          'Requesting access credentials and technical demonstration for ' +
+          activePortalName + ' (' + activePortalUrl + ').';
       }
       openModal('briefingModal');
     }
@@ -2203,19 +2118,10 @@
     function handleBriefingCTA(triggerEl) {
       if (triggerEl) lastFocusedEl = triggerEl;
       const calUrl = (SITE_CONFIG.googleCalendarBookingUrl || '').trim();
-      const banner = document.getElementById('calendarBanner');
-      const directBtn = document.getElementById('calendarDirectBtn');
-
       if (calUrl !== '') {
         window.open(calUrl, '_blank', 'noopener,noreferrer');
-        if (banner && directBtn) {
-          directBtn.href = calUrl;
-          banner.style.display = 'block';
-        }
         return;
       }
-
-      if (banner) banner.style.display = 'none';
       renderTopicChips();
       openModal('briefingModal');
     }
@@ -2241,6 +2147,13 @@
       lines.push('');
       lines.push('Best regards,');
       if (name) lines.push(name);
+
+      window.location.href =
+        'mailto:' + SITE_CONFIG.contactEmail +
+        '?subject=' + encodeURIComponent(subject) +
+        '&body=' + encodeURIComponent(lines.join('\n'));
+    }
+
     function copyRequestSummary() {
       const name = (document.getElementById('reqName').value || '').trim();
       const org = (document.getElementById('reqOrg').value || '').trim();
@@ -2267,7 +2180,7 @@
         document.execCommand('copy');
         document.body.removeChild(tmp);
 
-        feedback.textContent = 'Copied request summary for ' + SITE_CONFIG.contactEmail + ' to clipboard.';
+        feedback.textContent = 'Copied to clipboard';
         feedback.classList.add('is-visible');
         btn.textContent = 'Copied';
         setTimeout(function () {
@@ -2316,13 +2229,6 @@
     document.addEventListener('DOMContentLoaded', function () {
       document.getElementById('coreProgramsGrid').innerHTML = PRIMARY_PROGRAMS.map(renderProgramCard).join('');
       document.getElementById('archiveProgramsGrid').innerHTML = ARCHIVE_PROGRAMS.map(renderProgramCard).join('');
-
-      const leadEmail = document.getElementById('leadershipEmailLink');
-      if (leadEmail) {
-        leadEmail.href = 'mailto:' + SITE_CONFIG.contactEmail;
-        leadEmail.textContent = SITE_CONFIG.contactEmail;
-      }
-
       initLogos();
       initHeadshot();
       renderTopicChips();
