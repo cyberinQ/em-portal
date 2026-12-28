@@ -590,6 +590,10 @@
       gap: 20px;
     }
 
+    .programs-grid--2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
     .program-card {
       text-align: left;
       background-color: var(--bg-surface);
@@ -839,6 +843,17 @@
 
     .portrait-img.is-loaded {
       display: block;
+    }
+
+    .portrait-fallback {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .portrait-fallback.is-hidden {
+      display: none;
     }
 
     .portrait-monogram {
@@ -1209,8 +1224,11 @@
         gap: 36px;
       }
       .brand-plate {
-        max-width: 312px;
+        max-width: 292px;
         margin: 0 auto;
+      }
+      .brand-plate-media {
+        max-width: 260px;
       }
     }
 
@@ -1236,6 +1254,7 @@
       }
       .logic-grid,
       .programs-grid,
+      .programs-grid--2,
       .platforms-grid {
         grid-template-columns: 1fr;
       }
@@ -1364,7 +1383,7 @@
           <p class="eyebrow">01 / ARCHITECTURE</p>
           <h2 class="section-heading">Custom Cyber-Physical Hypervisors. Breadth Across Domains.</h2>
           <p class="section-lead">
-            A hostile packet buried in network traffic. An anomalous pixel in a gigapixel field. Neural activity deep inside the brain. A radio-silent hull moving through a Sea State 5 storm. A rogue satellite briefly jamming GPS. Different domains, same root problem: we reduce each to first principles and solve it with a purpose-built architecture grounded in physics of absence and hard constraints, spanning physical wavefields, cryptographic trust, and machine-scale operations. Built for off-grid sovereign clouds with customer-managed keys and zero-copy data meshes, these systems strip out redundant data pipelines and hyperscaler overhead for orders-of-magnitude lower cost.
+            A hostile packet buried in network traffic. An anomalous pixel in a gigapixel field. Neural activity deep inside the brain. A radio-silent hull moving through a Sea State 5 storm. A rogue satellite briefly jamming GPS. Different domains, same root problem: we reduce each to first principles and solve it with a purpose-built architecture grounded in physics of absence and hard constraints, spanning physical wavefields, cryptographic trust, and machine-scale operations. From low-SWaP edge sensors to off-grid sovereign clouds with customer-managed keys and zero-copy data meshes, these systems strip out redundant data pipelines and hyperscaler overhead for orders-of-magnitude lower cost.
           </p>
         </div>
 
@@ -1373,7 +1392,7 @@
           <!-- TIER 01 -->
           <div class="tier-card">
             <div class="tier-meta">
-              <div class="tier-index">TIER 01 &middot; PHYSICAL &amp; SIGNAL LAYER</div>
+              <div class="tier-index">TIER 01 &middot; SENSING</div>
               <h3 class="tier-title">Physical &amp; Signal Layer</h3>
               <p class="tier-desc">Wavefields, Anomalies &amp; Faint-Target Extraction</p>
             </div>
@@ -1446,7 +1465,7 @@
           <!-- TIER 02 -->
           <div class="tier-card">
             <div class="tier-meta">
-              <div class="tier-index">TIER 02 &middot; DETERMINISTIC &amp; CRYPTOGRAPHIC CORE</div>
+              <div class="tier-index">TIER 02 &middot; VERIFICATION</div>
               <h3 class="tier-title">Deterministic &amp; Cryptographic Core</h3>
               <p class="tier-desc">Formal Bounds, Zero-Copy Meshes &amp; Sovereign Trust</p>
             </div>
@@ -1514,7 +1533,7 @@
           <!-- TIER 03 -->
           <div class="tier-card">
             <div class="tier-meta">
-              <div class="tier-index">TIER 03 &middot; OPERATIONAL &amp; INDUSTRIAL REACH</div>
+              <div class="tier-index">TIER 03 &middot; EXECUTION</div>
               <h3 class="tier-title">Operational &amp; Industrial Reach</h3>
               <p class="tier-desc">Machine-Scale Autonomy, Biology &amp; Critical Supply</p>
             </div>
@@ -1646,7 +1665,7 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" />
             </svg>
           </button>
-          <div id="archiveProgramsGrid" class="programs-grid archive-grid"></div>
+          <div id="archiveProgramsGrid" class="programs-grid programs-grid--2 archive-grid"></div>
         </div>
 
         <div class="platforms-divider">
@@ -1722,15 +1741,17 @@
                 referrerpolicy="no-referrer"
                 class="portrait-img"
               />
-              <span class="portrait-monogram" aria-hidden="true">SJ</span>
-              <span class="portrait-rule" aria-hidden="true"></span>
+              <div id="piMonogramFallback" class="portrait-fallback" aria-hidden="true">
+                <span class="portrait-monogram">SJ</span>
+                <span class="portrait-rule"></span>
+              </div>
             </div>
 
             <div>
               <h3 class="leader-name">Sunil Jain, MSEE</h3>
               <p class="leader-title">Co-Founder &amp; Principal Investigator</p>
               <p class="leader-bio">
-                Sunil leads CyberinQ's first-principles research, rapid prototyping, and executive advisory practice. Having engineered and led mission-critical programs across Intel, Booz Allen Hamilton, SAP, and Cisco, he bridges silicon-level hardware rigor with cloud-scale security and operational systems.
+                Sunil leads CyberinQ's first-principles research, rapid prototyping, and executive advisory practice. Having engineered and led mission-critical programs across Intel, Booz Allen Hamilton, SAP, and Cisco, he bridges silicon-level hardware rigor with cloud-scale security and operational systems. Grounded and pragmatic across an award-winning career, he has a knack for stripping away complexity to make hard technical decisions clear, while mentoring and forming highly collaborative, high-performing teams.
               </p>
             </div>
           </div>
@@ -1750,7 +1771,7 @@
             </div>
             <div class="stat-cell">
               <div class="stat-value">Standards</div>
-              <div class="stat-label">Serdes. NFC. Security.</div>
+              <div class="stat-label">SerDes &middot; NFC &middot; Security</div>
             </div>
           </div>
 
@@ -1822,7 +1843,7 @@
             Proceed to Portal Sign-In
           </a>
           <button type="button" class="btn-outline" onclick="switchToAccessRequest()">
-            Request Access Credentials
+            Request Access / Briefing
           </button>
         </div>
       </div>
@@ -1865,6 +1886,11 @@
         </div>
 
         <div class="field-wrap">
+          <label for="reqEmail" class="field-label">Email (Optional)</label>
+          <input id="reqEmail" type="email" class="field-input" placeholder="you@organization.com" />
+        </div>
+
+        <div class="field-wrap">
           <label for="reqNotes" class="field-label">Notes (Optional)</label>
           <textarea id="reqNotes" class="field-textarea" placeholder="Briefing focus, portal name, or preferred dates"></textarea>
         </div>
@@ -1888,8 +1914,8 @@
   <script>
     const SITE_CONFIG = {
       contactEmail: 'sunil@empowerai.us',
-      googleCalendarBookingUrl: '', // Paste live Google Calendar Appointment Schedule URL here
-      headshotUrl: 'https://media.licdn.com/dms/image/v2/C5603AQHANXiQGygrcQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1647461700243?e=1799884800&v=beta&t=n8uFBpZP_OMePNBTOXvju4c1-xer9_89oMtVuFK1wOc',
+      googleCalendarBookingUrl: '', // Paste Google Calendar appointment link here; when empty, "Book a Briefing" opens the Briefing Modal
+      headshotUrl: 'https://media.licdn.com/dms/image/v2/C5603AQHANXiQGygrcQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1647461700243?e=1799884800&v=beta&t=n8uFBpZP_OMePNBTOXvju4c1-xer9_89oMtVuFK1wOc', // Replace with './sunil-jain.jpg' saved in repo so it never expires
       logoUrl: './CyberinQ_Logo_small.png'
     };
 
@@ -1962,27 +1988,28 @@
         name: 'VITAL',
         category: 'Cardiovascular Digital Twin',
         url: 'https://vital.empowerai.us/',
-        desc: 'Edge-to-cloud model predictive control and multi-modal Bayesian fusion for biophysical modeling.'
+        desc: 'Multi-modal Bayesian fusion and edge-to-cloud model predictive control for biophysical state tracking.'
       },
       {
         name: 'NASCENT',
         category: 'Geoeconomics & Supply Chains',
         url: 'https://nascent.empowerai.us/',
-        desc: 'Critical supply chains and rare-earth flows modeled as constrained dynamic graphs.'
+        desc: 'Critical supply chains and rare-earth logistics expressed as flow constraints on dynamic graphs.'
       },
       {
         name: 'SMASH',
-        category: 'Materials & Chemistry',
+        category: 'Material Transformations',
         url: 'https://smash.empowerai.us/',
-        desc: 'Material transformations and synthesis pathways modeled through thermodynamic constraints.'
+        desc: 'Material synthesis and chemical transformations modeled via strict thermodynamic constraints.'
       }
     ];
 
     const BRIEFING_TOPICS = [
-      'Defense R&D & Teaming',
+      'Defense R&D / DARPA',
       'Enterprise AI Governance',
-      'Commercial Licensing',
-      'Portal Access Request'
+      'Executive / Board Advisory',
+      'Agiparel Licensing',
+      'Protected Portal Access'
     ];
 
     let activeTopic = BRIEFING_TOPICS[0];
@@ -2032,14 +2059,17 @@
 
     function initHeadshot() {
       const img = document.getElementById('piHeadshotImg');
+      const fallback = document.getElementById('piMonogramFallback');
       const url = (SITE_CONFIG.headshotUrl || '').trim();
       if (!img || !url) return;
 
       img.onload = function () {
         img.classList.add('is-loaded');
+        if (fallback) fallback.classList.add('is-hidden');
       };
       img.onerror = function () {
         img.classList.remove('is-loaded');
+        if (fallback) fallback.classList.remove('is-hidden');
       };
       img.src = url;
     }
@@ -2104,7 +2134,7 @@
 
     function switchToAccessRequest() {
       closeModal('portalModal', true);
-      activeTopic = 'Portal Access Request';
+      activeTopic = 'Protected Portal Access';
       renderTopicChips();
       const notes = document.getElementById('reqNotes');
       if (notes) {
@@ -2129,6 +2159,7 @@
     function composeBriefingEmail() {
       const name = (document.getElementById('reqName').value || '').trim();
       const org = (document.getElementById('reqOrg').value || '').trim();
+      const email = (document.getElementById('reqEmail').value || '').trim();
       const notes = (document.getElementById('reqNotes').value || '').trim();
 
       const subject = 'CyberinQ LLC: ' + activeTopic + (org ? ' (' + org + ')' : '');
@@ -2139,6 +2170,7 @@
       ];
       if (name) lines.push('Name: ' + name);
       if (org) lines.push('Organization: ' + org);
+      if (email) lines.push('Email: ' + email);
       if (notes) {
         lines.push('');
         lines.push('Notes:');
@@ -2157,6 +2189,7 @@
     function copyRequestSummary() {
       const name = (document.getElementById('reqName').value || '').trim();
       const org = (document.getElementById('reqOrg').value || '').trim();
+      const email = (document.getElementById('reqEmail').value || '').trim();
       const notes = (document.getElementById('reqNotes').value || '').trim();
       const feedback = document.getElementById('copyFeedback');
       const btn = document.getElementById('copyEmailBtn');
@@ -2166,6 +2199,7 @@
         'Topic: ' + activeTopic,
         name ? 'Name: ' + name : null,
         org ? 'Organization: ' + org : null,
+        email ? 'Email: ' + email : null,
         notes ? 'Notes: ' + notes : null
       ].filter(Boolean).join('\n');
 
